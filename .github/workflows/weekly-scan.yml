@@ -1,10 +1,9 @@
-name: Weekly scan
+name: Codebase scan
 
-# Maintain stage: Claude scans the codebase on a schedule. Findings become
+# Maintain stage: Claude scans the codebase (run from the Actions tab;
+# add a schedule, e.g. cron "17 5 * * 1", to make it weekly). Findings become
 # one issue with draft intents, so fixes go through the normal lifecycle.
 on:
-  schedule:
-    - cron: "17 5 * * 1"   # Mondays 05:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -17,11 +16,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - id: key
+        env: { KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+        run: |
+          if [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::ANTHROPIC_API_KEY not set: AI step skipped"; fi
       - uses: anthropics/claude-code-action@v1
+        if: steps.key.outputs.ok == 'true'
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: |
             Scan this Flutter repo for: deprecated APIs, outdated dependencies with known issues,
             PII or tokens in logs, TODOs older than 90 days, and features missing tests.
-            Open ONE GitHub issue titled "Weekly scan <date>" listing each finding with file:line
+            Open ONE GitHub issue titled "Codebase scan <date>" listing each finding with file:line
             and a one-paragraph draft intent (problem, outcome, risk flags). Do not change code.

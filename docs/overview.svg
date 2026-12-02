@@ -33,7 +33,7 @@
     <text x="619" y="256">Checks its own<tspan x="619" dy="21">work, then CI</tspan></text>
     <text x="809" y="256">Comments on PR,<tspan x="809" dy="21">never approves</tspan></text>
     <text x="999" y="256">Triages failed<tspan x="999" dy="21">CI runs</tspan></text>
-    <text x="1189" y="256">Weekly scan,<tspan x="1189" dy="21">crash → new intent</tspan></text>
+    <text x="1189" y="256">Scans the code,<tspan x="1189" dy="21">crash → new intent</tspan></text>
   </g>
 
   <line x1="41" y1="300" x2="1359" y2="300" stroke="#dcd8cf" stroke-width="1"/>
