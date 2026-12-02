@@ -81,6 +81,17 @@ jobs:
         run: |
           if [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
           else echo "::notice::No ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN secret: AI step skipped"; fi
+      - name: Check API access (prints status only, never the key)
+        if: steps.key.outputs.ok == 'true'
+        env: { KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+        run: |
+          [ -n "$KEY" ] || { echo "Using CLAUDE_CODE_OAUTH_TOKEN"; exit 0; }
+          code=$(curl -s -o r.json -w '%{http_code}' https://api.anthropic.com/v1/messages \
+            -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" \
+            -d '{"model":"claude-sonnet-5-5","max_tokens":5,"messages":[{"role":"user","content":"ping"}]}')
+          echo "Anthropic API: HTTP $code"
+          [ "$code" = 200 ] || echo "::warning::API $code: $(jq -r '(.error.type // "") + ": " + (.error.message // "")' r.json)"
+          rm -f r.json
       - uses: anthropics/claude-code-action@v1
         if: steps.key.outputs.ok == 'true'
         with:
