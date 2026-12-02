@@ -1,62 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" width="1400" height="520" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" width="1400" height="520" font-family="Inter, -apple-system, Helvetica Neue, Arial, sans-serif">
   <defs>
     <marker id="up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#8a8a94"/>
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b6d77"/>
     </marker>
   </defs>
-  <rect width="1400" height="520" rx="24" fill="#f6f6f9"/>
+  <rect width="1400" height="520" rx="24" fill="#ffffff"/>
 
-  <text x="41" y="62" font-size="26" font-weight="700" fill="#141413">AI SDLC for a regulated mobile team</text>
-  <text x="41" y="94" font-size="17" fill="#5c5c66">Speed from agents. Control from gates. Every stage leaves a reviewable file in git.</text>
+  <text x="41" y="62" font-size="32" font-weight="800" fill="#000000">AI SDLC FOR A REGULATED MOBILE TEAM</text>
+  <text x="41" y="94" font-size="17" fill="#6b6d77">Speed from agents. Control from gates. Every stage leaves a reviewable file in git.</text>
 
   <!-- stage boxes -->
   <g font-size="19" font-weight="600" text-anchor="middle">
-    <rect x="41"   y="125" width="178" height="68" rx="10" fill="#141413"/><text x="130"  y="166" fill="#fff">Plan</text>
-    <rect x="231"  y="125" width="178" height="68" rx="10" fill="#141413"/><text x="320"  y="166" fill="#fff">Design</text>
-    <rect x="421"  y="125" width="178" height="68" rx="10" fill="#5700ff"/><text x="510"  y="166" fill="#fff">Build</text>
-    <rect x="611"  y="125" width="178" height="68" rx="10" fill="#141413"/><text x="700"  y="166" fill="#fff">Test</text>
-    <rect x="801"  y="125" width="178" height="68" rx="10" fill="#141413"/><text x="890"  y="166" fill="#fff">Review</text>
-    <rect x="991"  y="125" width="178" height="68" rx="10" fill="#141413"/><text x="1080" y="166" fill="#fff">Deploy</text>
-    <rect x="1181" y="125" width="178" height="68" rx="10" fill="#141413"/><text x="1270" y="166" fill="#fff">Maintain</text>
+    <rect x="41"   y="125" width="178" height="68" rx="14" fill="#000000"/><text x="130"  y="166" fill="#fff">Plan</text>
+    <rect x="231"  y="125" width="178" height="68" rx="14" fill="#000000"/><text x="320"  y="166" fill="#fff">Design</text>
+    <rect x="421"  y="125" width="178" height="68" rx="14" fill="#4b00fa"/><text x="510"  y="166" fill="#fff">Build</text>
+    <rect x="611"  y="125" width="178" height="68" rx="14" fill="#000000"/><text x="700"  y="166" fill="#fff">Test</text>
+    <rect x="801"  y="125" width="178" height="68" rx="14" fill="#000000"/><text x="890"  y="166" fill="#fff">Review</text>
+    <rect x="991"  y="125" width="178" height="68" rx="14" fill="#000000"/><text x="1080" y="166" fill="#fff">Deploy</text>
+    <rect x="1181" y="125" width="178" height="68" rx="14" fill="#000000"/><text x="1270" y="166" fill="#fff">Maintain</text>
   </g>
 
+  <rect x="25" y="205" width="1350" height="190" rx="24" fill="#f7f7f7"/>
   <!-- AI row -->
-  <g font-size="12" font-weight="700" letter-spacing="1.5" fill="#5700ff">
+  <g font-size="12" font-weight="700" letter-spacing="1.5" fill="#4b00fa">
     <text x="49" y="232">AI DOES</text><text x="239" y="232">AI DOES</text><text x="429" y="232">AI DOES</text>
     <text x="619" y="232">AI DOES</text><text x="809" y="232">AI DOES</text><text x="999" y="232">AI DOES</text>
     <text x="1189" y="232">AI DOES</text>
   </g>
-  <g font-size="15" fill="#3a3a42">
+  <g font-size="15" fill="#000000">
     <text x="49" y="256">Drafts intent<tspan x="49" dy="21">from the ticket</tspan></text>
     <text x="239" y="256">Writes the spec,<tspan x="239" dy="21">flags unknowns</tspan></text>
     <text x="429" y="256">Code + tests<tspan x="429" dy="21">at agent speed</tspan></text>
     <text x="619" y="256">Checks its own<tspan x="619" dy="21">work, then CI</tspan></text>
-    <text x="809" y="256">Comments on PR,<tspan x="809" dy="21">never approves</tspan></text>
+    <text x="809" y="256">Comments on lines,<tspan x="809" dy="21">never approves</tspan></text>
     <text x="999" y="256">Triages failed<tspan x="999" dy="21">CI runs</tspan></text>
     <text x="1189" y="256">Scans the code,<tspan x="1189" dy="21">crash → new intent</tspan></text>
   </g>
 
-  <line x1="41" y1="300" x2="1359" y2="300" stroke="#e3e3ea" stroke-width="1"/>
+  <line x1="41" y1="300" x2="1359" y2="300" stroke="#e1e1e8" stroke-width="1"/>
 
   <!-- Control row -->
-  <g font-size="12" font-weight="700" letter-spacing="1.5" fill="#8a8a94">
+  <g font-size="12" font-weight="700" letter-spacing="1.5" fill="#6b6d77">
     <text x="49" y="330">CONTROL</text><text x="239" y="330">CONTROL</text><text x="429" y="330">CONTROL</text>
     <text x="619" y="330">CONTROL</text><text x="809" y="330">CONTROL</text><text x="999" y="330">CONTROL</text>
     <text x="1189" y="330">CONTROL</text>
   </g>
-  <g font-size="15" fill="#141413" font-weight="600">
+  <g font-size="15" fill="#000000" font-weight="600">
     <text x="49" y="354">Product owner<tspan x="49" dy="21">approves</tspan></text>
     <text x="239" y="354">Tech lead<tspan x="239" dy="21">approves</tspan></text>
     <text x="429" y="354">Locked until plan<tspan x="429" dy="21">is approved</tspan></text>
     <text x="619" y="354">Same bar for<tspan x="619" dy="21">human and AI code</tspan></text>
-    <text x="809" y="354">1 approval;<tspan x="809" dy="21">2 if risk is high</tspan></text>
+    <text x="809" y="354">Human approves;<tspan x="809" dy="21">code owners for risky</tspan></text>
     <text x="999" y="354">Named approver,<tspan x="999" dy="21">staged rollout</tspan></text>
     <text x="1189" y="354">Findings restart<tspan x="1189" dy="21">at Plan</tspan></text>
   </g>
 
   <!-- feedback loop -->
-  <path d="M1270,400 V428 H130 V404" fill="none" stroke="#8a8a94" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#up)"/>
-  <text x="700" y="452" font-size="14" fill="#8a8a94" text-anchor="middle">production issues come back as new intents: no hotfix bypass</text>
+  <path d="M1270,400 V428 H130 V404" fill="none" stroke="#6b6d77" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#up)"/>
+  <text x="700" y="452" font-size="14" fill="#6b6d77" text-anchor="middle">production issues come back as new intents: no hotfix bypass</text>
 
-  <text x="41" y="494" font-size="14" fill="#5c5c66">Payments, auth, KYC and security code: AI can't edit it, and code owners must approve.  ·  Every AI-assisted commit is tagged for audit.</text>
+  <text x="41" y="494" font-size="14" fill="#6b6d77">Payments, auth, KYC and security code: AI can't edit it, and code owners must approve.  ·  Every AI-assisted commit is tagged for audit.</text>
 </svg>
