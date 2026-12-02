@@ -77,34 +77,41 @@ git push → PR      → CI: quality · spec · secrets · risk  +  AI review wi
 human approves     → merge (ruleset blocks it otherwise)
 ```
 
-## Try it in 5 minutes
+## Try it yourself (5 minutes)
 
 ```bash
-python3 -m unittest discover -s tests -v          # 46 tests
-git config core.hooksPath .githooks               # turn on the pre-commit secret check
-
-# Risk scoring
-printf '12\t3\tlib/features/payments/transfer.dart\n' | python3 scripts/risk_score.py
-# risk: high (score 50)
-
-# Ops loop: a crash becomes a draft intent
-echo '{"title":"Crash in TransferPage","source":"Crashlytics","severity":"high","count":412,"first_seen":"2026-12-01"}' > crash.json
-python3 scripts/incident_to_intent.py crash.json
-# specs/<today>-crash-in-transferpage/intent.md
+git clone https://github.com/kartikeyaa-k/ai-sdlc-kit && cd ai-sdlc-kit
+./scripts/setup.sh
+git checkout -b feature/try
+claude            # or open the folder in VS Code → Claude Code
 ```
 
-In Claude Code, on a feature branch:
-1. `/intent` → `/spec` → `/plan`: the agent writes the three files
-2. Ask it to edit `lib/...` → **blocked** until you set `Status: approved` in `plan.md`
-3. Approve → it builds, `/write-tests`, `/pr-review`
-4. Open the PR with `Spec: specs/<slug>` → CI runs every gate
+**Test 1: no plan, no code**
+```
+You:     add a Transfer button on the home screen
+Claude:  🔒 Blocked: no approved plan for branch 'feature/try'
+You:     /intent → /spec → /plan     (Claude writes the three files)
+         set "Status: approved" in intent.md, spec.md and plan.md
+You:     implement it                 → ✅ Claude codes and writes tests
+```
 
-## Reading the checks on a PR
+**Test 2: secrets never get in**
+```
+You:     paste "sk-ant-" followed by ~30 random letters, as if it were a key
+Claude:  🔒 Blocked: your message contains a secret (Anthropic API key)
+```
 
-- **AI PR pipeline** green = the code meets the bar (format, analyze, tests, spec, risk).
-- **Review required** (GitHub ruleset) = waiting for a human approval; code owners must approve payments, auth, KYC and security paths.
-- **AI review** runs on every PR when the secret `ANTHROPIC_PR_REVIEW_KEY` is set; without it, it's skipped with a notice.
-- CI triage and the codebase scan run Claude Code agents; turn them on with the repo variable `AI_AGENTS=on`.
+**Test 3: regulated code is off-limits**
+```
+You:     add a comment to lib/features/kyc/id_check.dart
+Claude:  🔒 Blocked: 'lib/features/kyc/id_check.dart' is protected
+```
+
+**Under the hood**
+```bash
+python3 -m unittest discover -s tests -v          # 46 tests: every gate, hook and script
+printf '12\t3\tlib/features/payments/transfer.dart\n' | python3 scripts/risk_score.py   # risk: high
+```
 
 ## Secrets never leave the laptop
 
