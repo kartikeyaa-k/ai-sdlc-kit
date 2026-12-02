@@ -35,6 +35,14 @@ jobs:
           git diff --name-only origin/${{ github.base_ref }}...HEAD > changed.txt
           python3 scripts/check_spec_link.py --body-file body.txt --changed-file changed.txt
 
+  # 1b2. Last net for secrets (prompt, write and pre-commit hooks come first)
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - run: python3 scripts/secrets_scan.py --diff origin/${{ github.base_ref }}...HEAD
+
   # 1c. Agent rules changed? Prove the hooks and gates still behave
   agent-config:
     runs-on: ubuntu-latest
@@ -79,8 +87,8 @@ jobs:
       - id: key
         env: { KEY: "${{ secrets.ANTHROPIC_PR_REVIEW_KEY }}", AI: "${{ vars.AI_REVIEW }}" }
         run: |
-          if [ "$AI" = "on" ] && [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
-          else echo "::notice::AI step off: set repo variable AI_REVIEW=on and secret ANTHROPIC_PR_REVIEW_KEY"; fi
+          if [ "$AI" != "off" ] && [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::AI step skipped: needs secret ANTHROPIC_PR_REVIEW_KEY (repo variable AI_REVIEW=off disables it)"; fi
       - name: Check API access (prints status only, never the key)
         if: steps.key.outputs.ok == 'true'
         env: { KEY: "${{ secrets.ANTHROPIC_PR_REVIEW_KEY }}" }

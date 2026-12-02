@@ -29,9 +29,11 @@ CLAUDE.md                              team rules every Claude session reads
 specs/_template/{intent,spec,plan}.md  the three artifacts before code
 .claude/skills/                        intent · spec · plan · write-tests · pr-review · ci-triage · incident
 .claude/hooks/plan_gate.py             no app code before an approved plan
-.claude/hooks/protect_paths.py         AI can't edit payments / security / CI / secrets
+.claude/hooks/protect_paths.py         AI can't edit payments / auth / KYC / security / CI
+.claude/hooks/block_secrets.py         blocks keys pasted into chat or written by the agent
+.githooks/pre-commit                   blocks commits containing keys
 .claude/settings.json                  allowed commands, denied files, hooks
-.github/workflows/ai-pr-pipeline.yml   quality · spec-gate · agent-config · risk · ai-review
+.github/workflows/ai-pr-pipeline.yml   quality · spec-gate · secrets · agent-config · risk · ai-review
 .github/workflows/ci-triage.yml        Claude explains failed runs on the PR
 .github/workflows/release.yml          build → named approver → staged rollout
 .github/workflows/weekly-scan.yml      codebase scan → one issue of draft intents (manual; add a cron for weekly)
@@ -40,15 +42,17 @@ scripts/risk_score.py                  touched paths → low / medium / high
 scripts/check_spec_link.py             spec gate used by CI
 scripts/incident_to_intent.py          ops loop: alert JSON → draft intent
 scripts/ai_metrics.py                  share of AI-assisted commits (audit trail)
+scripts/secrets_scan.py                one secret scanner used by the hooks, pre-commit and CI
 org/managed-settings.json              org-wide policy pushed from the admin console
 docs/rollback.md                       the rollback runbook
-tests/                                 28 tests for every gate and script
+tests/                                 40 tests for every gate, hook and script
 ```
 
 ## Try it in 5 minutes
 
 ```bash
-python3 -m unittest discover -s tests -v          # 28 tests
+python3 -m unittest discover -s tests -v          # 40 tests
+git config core.hooksPath .githooks               # turn on the pre-commit secret check
 
 # Risk scoring
 printf '12\t3\tlib/features/payments/transfer.dart\n' | python3 scripts/risk_score.py
@@ -70,7 +74,18 @@ In Claude Code, on a feature branch:
 
 - **AI PR pipeline** green = the code meets the bar (format, analyze, tests, spec, risk).
 - **Review required** (GitHub ruleset) = waiting for a human approval; code owners must approve payments, auth, KYC and security paths.
-- AI steps (review, triage, scan) run when the repo variable `AI_REVIEW=on` and the secret `ANTHROPIC_PR_REVIEW_KEY` are set; otherwise they're skipped with a notice and everything else still runs.
+- AI steps (review, triage, scan) run when the secret `ANTHROPIC_PR_REVIEW_KEY` is set (repo variable `AI_REVIEW=off` switches them off); without it they're skipped with a notice and everything else still runs.
+
+## Secrets never leave the laptop
+
+| Where | What stops it |
+|---|---|
+| Developer pastes a key into Claude | `UserPromptSubmit` hook blocks and erases the message |
+| Agent writes a key into code or a command | `PreToolUse` hook blocks the edit / command |
+| Key staged for commit | `.githooks/pre-commit` blocks the commit |
+| Key reaches a PR | `secrets` CI job fails the PR; turn on GitHub push protection as well |
+
+The agent also can't read `.env`, keystores or signing files (`.claude/settings.json`, `org/managed-settings.json`).
 
 ## Rolling it out
 

@@ -13,6 +13,8 @@ import sys
 PROTECTED = [
     "lib/core/security/*",
     "lib/features/payments/*",
+    "lib/features/auth/*",
+    "lib/features/kyc/*",
     ".github/workflows/*",
     ".github/CODEOWNERS",
     "*.env",
