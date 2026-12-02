@@ -50,6 +50,9 @@ scripts/risk_score.py                  touched paths → low / medium / high
 scripts/check_spec_link.py             spec gate used by CI
 scripts/incident_to_intent.py          ops loop: alert JSON → draft intent
 scripts/ai_metrics.py                  share of AI-assisted commits (audit trail)
+scripts/ai_quality_report.py           on-demand report: AI vs human by risk level (reviews, reverts, bugs)
+.github/workflows/ai-quality-report.yml run the report from the Actions tab
+docs/ai-data-policy.md                 approved models, retention, residency, data never sent to AI
 scripts/ai_review.py                   the PR reviewer: diff + checklist + rules → one Claude API call → comment
 scripts/secrets_scan.py                one secret scanner used by the hooks, pre-commit and CI
 org/managed-settings.json              org-wide policy pushed from the admin console
