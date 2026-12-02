@@ -51,7 +51,7 @@ class PromptHookTest(unittest.TestCase):
         p = run_hook({"hook_event_name": "UserPromptSubmit",
                       "prompt": f"use this key {FAKE['anthropic']} for the API"})
         self.assertEqual(p.returncode, 2)
-        self.assertIn("your message contains a secret", p.stderr)
+        self.assertIn("your message contains sensitive data", p.stderr)
         self.assertNotIn(FAKE["anthropic"], p.stderr)
 
     def test_allows_normal_prompt(self):
@@ -108,3 +108,24 @@ class ProtectedPathsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# Personal-data samples, assembled at runtime (test card = Luhn-valid public test number).
+EID = "784" + "-1990-" + "1234567" + "-1"
+IBAN = "AE" + "07" + "0331234567890123456"
+CARD = "4111 " + " ".join(["1111"] * 3)
+
+
+class PersonalDataTest(unittest.TestCase):
+    def test_detects_emirates_id_iban_and_card(self):
+        kinds = {k for k, _ in secrets_scan.find_secrets(f"id {EID} iban {IBAN} card {CARD}")}
+        self.assertEqual(kinds, {"Emirates ID", "IBAN (UAE)", "Payment card number"})
+
+    def test_random_long_number_is_not_a_card(self):
+        self.assertEqual(secrets_scan.find_secrets("timestamp 1733150000000123 id 4111111111111112"), [])
+
+    def test_prompt_with_customer_data_blocked(self):
+        p = run_hook({"hook_event_name": "UserPromptSubmit",
+                      "prompt": f"debug this failing payment for card {CARD}"})
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("sensitive data", p.stderr)

@@ -117,16 +117,16 @@ python3 -m unittest discover -s tests -v          # 46 tests: every gate, hook a
 printf '12\t3\tlib/features/payments/transfer.dart\n' | python3 scripts/risk_score.py   # risk: high
 ```
 
-## Secrets never leave the laptop
+## Credentials and customer data stay out of AI
 
 | Where | What stops it |
 |---|---|
-| Developer pastes a key into Claude | `UserPromptSubmit` hook blocks and erases the message |
-| Agent writes a key into code or a command | `PreToolUse` hook blocks the edit / command |
+| Developer pastes a key or customer data (Emirates ID, IBAN, card) into Claude | `UserPromptSubmit` hook blocks and erases the message |
+| Agent writes a key or customer data into code or a command | `PreToolUse` hook blocks the edit / command |
 | Key staged for commit | `.githooks/pre-commit` blocks the commit |
 | Key reaches a PR | `secrets` CI job fails the PR; turn on GitHub push protection as well |
 
-The agent also can't read `.env`, keystores or signing files (`.claude/settings.json`, `org/managed-settings.json`).
+The agent also can't read `.env`, keystores or signing files (`.claude/settings.json`, `org/managed-settings.json`). Providers, retention, residency and what may never be sent to a model: [docs/ai-data-policy.md](docs/ai-data-policy.md).
 
 ## Rolling it out
 
