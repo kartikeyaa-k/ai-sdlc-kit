@@ -1,89 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="1400" height="940" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-<rect width="1400" height="940" rx="24" fill="#f6f6f9"/>
-<text x="40" y="62" font-size="26" font-weight="700" fill="#141413">How a developer works with this repo</text>
-<text x="40" y="94" font-size="17" fill="#5c5c66">Set up once in 10 minutes. After that the rules, skills and gates travel with every git pull.</text>
-<rect x="40" y="120" width="560" height="770" rx="16" fill="#fff" stroke="#e3e3ea"/>
-<text x="68" y="164" font-size="21" font-weight="700" fill="#141413">Day 1</text>
-<text x="68" y="190" font-size="14" fill="#8a8a94">about 10 minutes, once per laptop</text>
-<circle cx="86" cy="230" r="18" fill="#5700ff"/><text x="86" y="236" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">1</text>
-<line x1="86" y1="252" x2="86" y2="378" stroke="#e3e3ea" stroke-width="3"/>
-<rect x="122" y="210" width="452" height="40" rx="9" fill="#141413"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="1400" height="940" font-family="'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<rect width="1400" height="940" rx="28" fill="#ffffff"/>
+<text x="40" y="70" font-size="34" font-weight="800" fill="#000000">HOW A DEVELOPER WORKS WITH THIS REPO</text>
+<text x="40" y="102" font-size="17" fill="#6b6d77">Set up once in 10 minutes. After that the rules, skills and gates travel with every git pull.</text>
+<rect x="40" y="120" width="560" height="770" rx="28" fill="#f7f7f7"/>
+<text x="68" y="164" font-size="22" font-weight="800" fill="#000000">DAY 1</text>
+<text x="68" y="190" font-size="14" fill="#6b6d77">about 10 minutes, once per laptop</text>
+<circle cx="86" cy="230" r="18" fill="#4b00fa"/><text x="86" y="236" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<line x1="86" y1="252" x2="86" y2="378" stroke="#d9d9e0" stroke-width="3"/>
+<rect x="122" y="210" width="452" height="40" rx="12" fill="#000000"/>
 <text x="138" y="236" font-size="16" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#fff">git clone &lt;company repo&gt;</text>
-<text x="138" y="276" font-size="15" fill="#3a3a42">Get the code: the rules come with it</text>
-<circle cx="86" cy="400" r="18" fill="#5700ff"/><text x="86" y="406" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">2</text>
-<line x1="86" y1="422" x2="86" y2="548" stroke="#e3e3ea" stroke-width="3"/>
-<rect x="122" y="380" width="452" height="40" rx="9" fill="#141413"/>
+<text x="138" y="276" font-size="15" fill="#000000">Get the code: the rules come with it</text>
+<circle cx="86" cy="400" r="18" fill="#4b00fa"/><text x="86" y="406" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<line x1="86" y1="422" x2="86" y2="548" stroke="#d9d9e0" stroke-width="3"/>
+<rect x="122" y="380" width="452" height="40" rx="12" fill="#000000"/>
 <text x="138" y="406" font-size="16" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#fff">./scripts/setup.sh</text>
-<text x="138" y="446" font-size="15" fill="#3a3a42">Checks python3, flutter and claude</text>
-<text x="138" y="468" font-size="15" fill="#3a3a42">Turns on the commit secret check</text>
-<text x="138" y="490" font-size="15" fill="#3a3a42">Self-tests every hook and gate</text>
-<circle cx="86" cy="570" r="18" fill="#5700ff"/><text x="86" y="576" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">3</text>
-<line x1="86" y1="592" x2="86" y2="718" stroke="#e3e3ea" stroke-width="3"/>
-<rect x="122" y="550" width="452" height="40" rx="9" fill="#141413"/>
+<text x="138" y="446" font-size="15" fill="#000000">Checks python3, flutter and claude</text>
+<text x="138" y="468" font-size="15" fill="#000000">Turns on the commit secret check</text>
+<text x="138" y="490" font-size="15" fill="#000000">Self-tests every hook and gate</text>
+<circle cx="86" cy="570" r="18" fill="#4b00fa"/><text x="86" y="576" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<line x1="86" y1="592" x2="86" y2="718" stroke="#d9d9e0" stroke-width="3"/>
+<rect x="122" y="550" width="452" height="40" rx="12" fill="#000000"/>
 <text x="138" y="576" font-size="16" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#fff">VS Code → Claude Code → sign in</text>
-<text x="138" y="616" font-size="15" fill="#3a3a42">Company account</text>
-<text x="138" y="638" font-size="15" fill="#3a3a42">Company policy arrives automatically</text>
-<text x="138" y="660" font-size="15" fill="#3a3a42">(no .env reading, no force-push…)</text>
-<circle cx="86" cy="740" r="18" fill="#5700ff"/><text x="86" y="746" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">4</text>
-<rect x="122" y="720" width="452" height="40" rx="9" fill="#141413"/>
+<text x="138" y="616" font-size="15" fill="#000000">Company account</text>
+<text x="138" y="638" font-size="15" fill="#000000">Company policy arrives automatically</text>
+<text x="138" y="660" font-size="15" fill="#000000">(no .env reading, no force-push…)</text>
+<circle cx="86" cy="740" r="18" fill="#4b00fa"/><text x="86" y="746" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<rect x="122" y="720" width="452" height="40" rx="12" fill="#000000"/>
 <text x="138" y="746" font-size="16" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#fff">Trust this project's hooks? → Yes</text>
-<text x="138" y="786" font-size="15" fill="#3a3a42">Team rules, skills and hooks are live:</text>
-<text x="138" y="808" font-size="15" fill="#3a3a42">/intent /spec /plan /write-tests /pr-review</text>
-<text x="68" y="866" font-size="15" font-weight="600" fill="#141413">Nothing to configure by hand. A git pull updates every laptop.</text>
-<rect x="630" y="120" width="730" height="770" rx="16" fill="#fff" stroke="#e3e3ea"/>
-<text x="658" y="164" font-size="21" font-weight="700" fill="#141413">Every day</text>
-<text x="658" y="190" font-size="14" fill="#8a8a94">one feature, from idea to merge</text>
-<circle cx="668" cy="228" r="7" fill="#141413"/>
-<line x1="668" y1="237" x2="668" y2="315" stroke="#e3e3ea" stroke-width="3"/>
-<rect x="690" y="208" width="272" height="40" rx="9" fill="#141413"/>
+<text x="138" y="786" font-size="15" fill="#000000">Team rules, skills and hooks are live:</text>
+<text x="138" y="808" font-size="15" fill="#000000">/intent /spec /plan /write-tests /pr-review</text>
+<text x="68" y="866" font-size="15" font-weight="600" fill="#000000">Nothing to configure by hand. A git pull updates every laptop.</text>
+<rect x="630" y="120" width="730" height="770" rx="28" fill="#f7f7f7"/>
+<text x="658" y="164" font-size="22" font-weight="800" fill="#000000">EVERY DAY</text>
+<text x="658" y="190" font-size="14" fill="#6b6d77">one feature, from idea to merge</text>
+<circle cx="668" cy="228" r="7" fill="#000000"/>
+<line x1="668" y1="237" x2="668" y2="315" stroke="#d9d9e0" stroke-width="3"/>
+<rect x="690" y="208" width="272" height="40" rx="12" fill="#000000"/>
 <text x="706" y="234" font-size="15.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#fff">git checkout -b feature/x</text>
-<text x="982" y="230" font-size="14.5" fill="#3a3a42">Start a branch</text>
-<circle cx="668" cy="324" r="7" fill="#5700ff"/>
-<line x1="668" y1="333" x2="668" y2="411" stroke="#e3e3ea" stroke-width="3"/>
-<rect x="690" y="304" width="272" height="40" rx="9" fill="#141413"/>
+<text x="982" y="230" font-size="14.5" fill="#000000">Start a branch</text>
+<circle cx="668" cy="324" r="7" fill="#4b00fa"/>
+<line x1="668" y1="333" x2="668" y2="411" stroke="#d9d9e0" stroke-width="3"/>
+<rect x="690" y="304" width="272" height="40" rx="12" fill="#000000"/>
 <text x="706" y="330" font-size="15.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#fff">"add a Transfer button"</text>
-<rect x="982" y="303" width="75" height="22" rx="11" fill="#5700ff"/>
-<text x="1020" y="319" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#fff">BLOCKED</text>
-<text x="982" y="342" font-size="14.5" fill="#3a3a42">No approved plan yet</text>
-<circle cx="668" cy="420" r="7" fill="#141413"/>
-<line x1="668" y1="429" x2="668" y2="507" stroke="#e3e3ea" stroke-width="3"/>
-<rect x="690" y="400" width="272" height="40" rx="9" fill="#141413"/>
+<rect x="982" y="303" width="75" height="22" rx="11" fill="#4b00fa"/>
+<text x="1020" y="319" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#ffffff">BLOCKED</text>
+<text x="982" y="342" font-size="14.5" fill="#000000">No approved plan yet</text>
+<circle cx="668" cy="420" r="7" fill="#000000"/>
+<line x1="668" y1="429" x2="668" y2="507" stroke="#d9d9e0" stroke-width="3"/>
+<rect x="690" y="400" width="272" height="40" rx="12" fill="#000000"/>
 <text x="706" y="426" font-size="15.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#fff">/intent  /spec  /plan</text>
-<rect x="982" y="399" width="100" height="22" rx="11" fill="#141413"/>
-<text x="1032" y="415" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#fff">HUMAN GATE</text>
-<text x="982" y="438" font-size="14.5" fill="#3a3a42">Claude drafts the three files</text>
-<text x="982" y="458" font-size="14.5" fill="#3a3a42">Tech lead sets Status: approved</text>
-<circle cx="668" cy="516" r="7" fill="#5700ff"/>
-<line x1="668" y1="525" x2="668" y2="603" stroke="#e3e3ea" stroke-width="3"/>
-<rect x="690" y="496" width="272" height="40" rx="9" fill="#141413"/>
+<rect x="982" y="399" width="100" height="22" rx="11" fill="#c7bafd"/>
+<text x="1032" y="415" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#360095">HUMAN GATE</text>
+<text x="982" y="438" font-size="14.5" fill="#000000">Claude drafts the three files</text>
+<text x="982" y="458" font-size="14.5" fill="#000000">Tech lead sets Status: approved</text>
+<circle cx="668" cy="516" r="7" fill="#4b00fa"/>
+<line x1="668" y1="525" x2="668" y2="603" stroke="#d9d9e0" stroke-width="3"/>
+<rect x="690" y="496" width="272" height="40" rx="12" fill="#000000"/>
 <text x="706" y="522" font-size="15.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#fff">"implement it"</text>
-<rect x="982" y="495" width="67" height="22" rx="11" fill="#5700ff"/>
-<text x="1016" y="511" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#fff">LOCKED</text>
-<rect x="1057.2" y="495" width="75" height="22" rx="11" fill="#5700ff"/>
-<text x="1095" y="511" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#fff">NO KEYS</text>
-<text x="982" y="534" font-size="14.5" fill="#3a3a42">Claude codes + /write-tests</text>
-<text x="982" y="554" font-size="14.5" fill="#3a3a42">Can't touch payments, auth, KYC</text>
-<text x="982" y="574" font-size="14.5" fill="#3a3a42">Keys blocked in chat and code</text>
-<circle cx="668" cy="612" r="7" fill="#141413"/>
-<line x1="668" y1="621" x2="668" y2="699" stroke="#e3e3ea" stroke-width="3"/>
-<rect x="690" y="592" width="272" height="40" rx="9" fill="#141413"/>
+<rect x="982" y="495" width="67" height="22" rx="11" fill="#4b00fa"/>
+<text x="1016" y="511" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#ffffff">LOCKED</text>
+<rect x="1057.2" y="495" width="75" height="22" rx="11" fill="#4b00fa"/>
+<text x="1095" y="511" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#ffffff">NO KEYS</text>
+<text x="982" y="534" font-size="14.5" fill="#000000">Claude codes + /write-tests</text>
+<text x="982" y="554" font-size="14.5" fill="#000000">Can't touch payments, auth, KYC</text>
+<text x="982" y="574" font-size="14.5" fill="#000000">Keys blocked in chat and code</text>
+<circle cx="668" cy="612" r="7" fill="#000000"/>
+<line x1="668" y1="621" x2="668" y2="699" stroke="#d9d9e0" stroke-width="3"/>
+<rect x="690" y="592" width="272" height="40" rx="12" fill="#000000"/>
 <text x="706" y="618" font-size="15.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#fff">/pr-review</text>
-<text x="982" y="614" font-size="14.5" fill="#3a3a42">Self-check before pushing</text>
-<circle cx="668" cy="708" r="7" fill="#141413"/>
-<line x1="668" y1="717" x2="668" y2="795" stroke="#e3e3ea" stroke-width="3"/>
-<rect x="690" y="688" width="272" height="40" rx="9" fill="#141413"/>
+<text x="982" y="614" font-size="14.5" fill="#000000">Self-check before pushing</text>
+<circle cx="668" cy="708" r="7" fill="#000000"/>
+<line x1="668" y1="717" x2="668" y2="795" stroke="#d9d9e0" stroke-width="3"/>
+<rect x="690" y="688" width="272" height="40" rx="12" fill="#000000"/>
 <text x="706" y="714" font-size="15.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#fff">git push → PR</text>
-<rect x="982" y="687" width="34" height="22" rx="11" fill="#8a8a94"/>
-<text x="999" y="703" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#fff">CI</text>
-<rect x="1024.4" y="687" width="92" height="22" rx="11" fill="#8a8a94"/>
-<text x="1070" y="703" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#fff">AI REVIEW</text>
-<text x="982" y="726" font-size="14.5" fill="#3a3a42">quality · spec · secrets · risk</text>
-<text x="982" y="746" font-size="14.5" fill="#3a3a42">Claude comments on exact lines</text>
-<circle cx="668" cy="804" r="7" fill="#141413"/>
-<rect x="690" y="784" width="272" height="40" rx="9" fill="#141413"/>
+<rect x="982" y="687" width="34" height="22" rx="11" fill="#e6e6eb"/>
+<text x="999" y="703" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#000000">CI</text>
+<rect x="1024.4" y="687" width="92" height="22" rx="11" fill="#e6e6eb"/>
+<text x="1070" y="703" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#000000">AI REVIEW</text>
+<text x="982" y="726" font-size="14.5" fill="#000000">quality · spec · secrets · risk</text>
+<text x="982" y="746" font-size="14.5" fill="#000000">Claude comments on exact lines</text>
+<circle cx="668" cy="804" r="7" fill="#000000"/>
+<rect x="690" y="784" width="272" height="40" rx="12" fill="#000000"/>
 <text x="706" y="810" font-size="15.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#fff">human approves</text>
-<rect x="982" y="783" width="100" height="22" rx="11" fill="#141413"/>
-<text x="1032" y="799" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#fff">HUMAN GATE</text>
-<text x="982" y="822" font-size="14.5" fill="#3a3a42">Merge (GitHub blocks it otherwise)</text>
-<text x="658" y="866" font-size="15" font-weight="600" fill="#141413">Agents do the work. Humans approve the plan and the merge.</text>
+<rect x="982" y="783" width="100" height="22" rx="11" fill="#c7bafd"/>
+<text x="1032" y="799" font-size="11.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#360095">HUMAN GATE</text>
+<text x="982" y="822" font-size="14.5" fill="#000000">Merge (GitHub blocks it otherwise)</text>
+<text x="658" y="866" font-size="15" font-weight="600" fill="#000000">Agents do the work. Humans approve the plan and the merge.</text>
 </svg>
