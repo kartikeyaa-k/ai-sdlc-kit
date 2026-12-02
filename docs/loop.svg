@@ -1,45 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 900" width="1300" height="900" font-family="Inter, -apple-system, Helvetica Neue, Arial, sans-serif">
-<defs><marker id="a" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b00fa"/></marker></defs>
+<defs><marker id="a" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5700ff"/></marker></defs>
 <rect width="1300" height="900" rx="24" fill="#ffffff"/>
 <circle cx="650" cy="440" r="270" fill="none" stroke="#e6e6eb" stroke-width="2"/>
-<path d="M737.2,184.5 A270,270 0 0 1 795.4,212.5" fill="none" stroke="#4b00fa" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
-<path d="M904.2,348.9 A270,270 0 0 1 918.5,411.8" fill="none" stroke="#4b00fa" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
-<path d="M879.7,581.9 A270,270 0 0 1 839.5,632.4" fill="none" stroke="#4b00fa" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
-<path d="M682.3,708.1 A270,270 0 0 1 617.7,708.1" fill="none" stroke="#4b00fa" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
-<path d="M460.5,632.4 A270,270 0 0 1 420.3,581.9" fill="none" stroke="#4b00fa" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
-<path d="M381.5,411.8 A270,270 0 0 1 395.8,348.9" fill="none" stroke="#4b00fa" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
-<path d="M504.6,212.5 A270,270 0 0 1 562.8,184.5" fill="none" stroke="#4b00fa" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
-<circle cx="650" cy="440" r="150" fill="#4b00fa"/>
-<text x="650" y="432" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">AI AGENTS</text>
+<path d="M737.2,184.5 A270,270 0 0 1 795.4,212.5" fill="none" stroke="#5700ff" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M904.2,348.9 A270,270 0 0 1 918.5,411.8" fill="none" stroke="#5700ff" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M879.7,581.9 A270,270 0 0 1 839.5,632.4" fill="none" stroke="#5700ff" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M682.3,708.1 A270,270 0 0 1 617.7,708.1" fill="none" stroke="#5700ff" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M460.5,632.4 A270,270 0 0 1 420.3,581.9" fill="none" stroke="#5700ff" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M381.5,411.8 A270,270 0 0 1 395.8,348.9" fill="none" stroke="#5700ff" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M504.6,212.5 A270,270 0 0 1 562.8,184.5" fill="none" stroke="#5700ff" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="650" cy="440" r="150" fill="#5700ff"/>
+<text x="650" y="432" text-anchor="middle" font-size="36" font-weight="400" fill="#fff">AI AGENTS</text>
 <text x="650" y="466" text-anchor="middle" font-size="16" fill="#fff" opacity=".9">do the work at every stage</text>
-<circle cx="650.0" cy="170.0" r="72" fill="#000000"/>
-<text x="650.0" y="177.0" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Plan</text>
-<text x="650.0" y="56.0" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="#4b00fa">GATE</text>
-<text x="650.0" y="76.0" text-anchor="middle" font-size="16" font-weight="600" fill="#000000">Product owner approves intent</text>
-<circle cx="861.1" cy="271.7" r="72" fill="#000000"/>
-<text x="861.1" y="278.7" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Design</text>
-<text x="934.6" y="205.0" text-anchor="start" font-size="12" font-weight="700" letter-spacing="1.5" fill="#4b00fa">GATE</text>
-<text x="934.6" y="225.0" text-anchor="start" font-size="16" font-weight="600" fill="#000000">Tech lead approves spec</text>
-<circle cx="913.2" cy="500.1" r="72" fill="#000000"/>
-<text x="913.2" y="507.1" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Build</text>
-<text x="1004.9" y="513.0" text-anchor="start" font-size="12" font-weight="700" letter-spacing="1.5" fill="#4b00fa">GATE</text>
-<text x="1004.9" y="533.0" text-anchor="start" font-size="16" font-weight="600" fill="#000000">Code locked until plan approved</text>
-<circle cx="767.1" cy="683.3" r="72" fill="#000000"/>
-<text x="767.1" y="690.3" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Test</text>
-<text x="807.9" y="760.0" text-anchor="start" font-size="12" font-weight="700" letter-spacing="1.5" fill="#4b00fa">GATE</text>
-<text x="807.9" y="780.0" text-anchor="start" font-size="16" font-weight="600" fill="#000000">CI: same bar for human + AI code</text>
-<circle cx="532.9" cy="683.3" r="72" fill="#000000"/>
-<text x="532.9" y="690.3" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Review</text>
-<text x="492.1" y="760.0" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1.5" fill="#4b00fa">GATE</text>
-<text x="492.1" y="780.0" text-anchor="end" font-size="16" font-weight="600" fill="#000000">AI comments · humans approve</text>
-<circle cx="386.8" cy="500.1" r="72" fill="#000000"/>
-<text x="386.8" y="507.1" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Deploy</text>
-<text x="295.1" y="513.0" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1.5" fill="#4b00fa">GATE</text>
-<text x="295.1" y="533.0" text-anchor="end" font-size="16" font-weight="600" fill="#000000">Named approver · staged rollout</text>
-<circle cx="438.9" cy="271.7" r="72" fill="#000000"/>
-<text x="438.9" y="278.7" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Maintain</text>
-<text x="365.4" y="205.0" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1.5" fill="#4b00fa">GATE</text>
-<text x="365.4" y="225.0" text-anchor="end" font-size="16" font-weight="600" fill="#000000">Issues return as new intents</text>
-<text x="50" y="842" font-size="20" fill="#000000" xml:space="preserve"><tspan font-weight="800">AI-NATIVE: THE LOOP.</tspan><tspan fill="#6b6d77"> Agents move work through every stage in hours.</tspan></text>
-<text x="50" y="870" font-size="20" fill="#6b6d77">Humans sit above the loop: they set intent, approve each gate, and own every release.</text>
+<circle cx="650.0" cy="170.0" r="72" fill="#cdbbff"/>
+<text x="650.0" y="177.0" text-anchor="middle" font-size="21" font-weight="500" fill="#3d0099">Plan</text>
+<text x="650.0" y="56.0" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="#5700ff">GATE</text>
+<text x="650.0" y="76.0" text-anchor="middle" font-size="16" font-weight="400" fill="#000000">Product owner approves intent</text>
+<circle cx="861.1" cy="271.7" r="72" fill="#cdbbff"/>
+<text x="861.1" y="278.7" text-anchor="middle" font-size="21" font-weight="500" fill="#3d0099">Design</text>
+<text x="934.6" y="205.0" text-anchor="start" font-size="12" font-weight="700" letter-spacing="1.5" fill="#5700ff">GATE</text>
+<text x="934.6" y="225.0" text-anchor="start" font-size="16" font-weight="400" fill="#000000">Tech lead approves spec</text>
+<circle cx="913.2" cy="500.1" r="72" fill="#cdbbff"/>
+<text x="913.2" y="507.1" text-anchor="middle" font-size="21" font-weight="500" fill="#3d0099">Build</text>
+<text x="1004.9" y="513.0" text-anchor="start" font-size="12" font-weight="700" letter-spacing="1.5" fill="#5700ff">GATE</text>
+<text x="1004.9" y="533.0" text-anchor="start" font-size="16" font-weight="400" fill="#000000">Code locked until plan approved</text>
+<circle cx="767.1" cy="683.3" r="72" fill="#cdbbff"/>
+<text x="767.1" y="690.3" text-anchor="middle" font-size="21" font-weight="500" fill="#3d0099">Test</text>
+<text x="807.9" y="760.0" text-anchor="start" font-size="12" font-weight="700" letter-spacing="1.5" fill="#5700ff">GATE</text>
+<text x="807.9" y="780.0" text-anchor="start" font-size="16" font-weight="400" fill="#000000">CI: same bar for human + AI code</text>
+<circle cx="532.9" cy="683.3" r="72" fill="#cdbbff"/>
+<text x="532.9" y="690.3" text-anchor="middle" font-size="21" font-weight="500" fill="#3d0099">Review</text>
+<text x="492.1" y="760.0" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1.5" fill="#5700ff">GATE</text>
+<text x="492.1" y="780.0" text-anchor="end" font-size="16" font-weight="400" fill="#000000">AI comments · humans approve</text>
+<circle cx="386.8" cy="500.1" r="72" fill="#cdbbff"/>
+<text x="386.8" y="507.1" text-anchor="middle" font-size="21" font-weight="500" fill="#3d0099">Deploy</text>
+<text x="295.1" y="513.0" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1.5" fill="#5700ff">GATE</text>
+<text x="295.1" y="533.0" text-anchor="end" font-size="16" font-weight="400" fill="#000000">Named approver · staged rollout</text>
+<circle cx="438.9" cy="271.7" r="72" fill="#cdbbff"/>
+<text x="438.9" y="278.7" text-anchor="middle" font-size="21" font-weight="500" fill="#3d0099">Maintain</text>
+<text x="365.4" y="205.0" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1.5" fill="#5700ff">GATE</text>
+<text x="365.4" y="225.0" text-anchor="end" font-size="16" font-weight="400" fill="#000000">Issues return as new intents</text>
+<text x="50" y="842" font-size="20" fill="#000000" xml:space="preserve"><tspan>AI-NATIVE: THE LOOP.</tspan><tspan fill="#6a6d78"> Agents move work through every stage in hours.</tspan></text>
+<text x="50" y="870" font-size="20" fill="#6a6d78">Humans sit above the loop: they set intent, approve each gate, and own every release.</text>
 </svg>
