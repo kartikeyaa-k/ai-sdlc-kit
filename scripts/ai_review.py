@@ -31,7 +31,7 @@ def gh(*args: str) -> str:
     return subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
 
 
-def build_prompt(diff: str, checklist: str, rules: str, title: str, body: str) -> str:
+def build_prompt(diff: str, checklist: str, rules: str, title: str, body: str, risk: str = "") -> str:
     truncated = len(diff) > MAX_DIFF_CHARS
     diff = diff[:MAX_DIFF_CHARS]
     note = "\n(Diff truncated: review what is shown and say so.)" if truncated else ""
@@ -46,6 +46,9 @@ Review checklist and output format (.claude/skills/pr-review/SKILL.md):
 <checklist>
 {checklist}
 </checklist>
+
+Risk score (from scripts/risk_score.py, already computed; use it, don't recompute):
+{risk or "not available"}
 
 PR title: {title}
 PR description:
@@ -66,7 +69,7 @@ Never approve or reject: humans decide. Be concise."""
 def call_claude(prompt: str, key: str) -> str:
     req = urllib.request.Request(
         "https://api.anthropic.com/v1/messages",
-        data=json.dumps({"model": MODEL, "max_tokens": 2000,
+        data=json.dumps({"model": MODEL, "max_tokens": 4000,
                          "messages": [{"role": "user", "content": prompt}]}).encode(),
         headers={"x-api-key": key, "anthropic-version": "2023-06-01",
                  "content-type": "application/json"},
@@ -91,13 +94,16 @@ def main() -> int:
         print("::notice::No API key: AI review skipped")
         return 0
 
-    meta = json.loads(gh("pr", "view", a.pr, "--json", "title,body"))
+    meta = json.loads(gh("pr", "view", a.pr, "--json", "title,body,files"))
+    numstat = "\n".join(f"{f['additions']}\t{f['deletions']}\t{f['path']}" for f in meta.get("files", []))
+    risk = subprocess.run([sys.executable, str(ROOT / "scripts/risk_score.py")], input=numstat,
+                          capture_output=True, text=True).stdout.strip()
     diff = gh("pr", "diff", a.pr)
     prompt = build_prompt(
         diff,
         (ROOT / ".claude/skills/pr-review/SKILL.md").read_text(encoding="utf-8"),
         (ROOT / "CLAUDE.md").read_text(encoding="utf-8"),
-        meta.get("title", ""), meta.get("body") or "",
+        meta.get("title", ""), meta.get("body") or "", risk,
     )
     review = call_claude(prompt, key).strip()
     comment = f"{HEADER}\n\n{review}\n\n<sub>Model: {MODEL} · checklist: .claude/skills/pr-review</sub>"
