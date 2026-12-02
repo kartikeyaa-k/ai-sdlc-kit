@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="1400" height="860" font-family="Inter, -apple-system, Helvetica Neue, Arial, sans-serif">
+<rect width="1400" height="860" fill="#ffffff"/>
+<text x="40" y="72" font-size="38" fill="#000">SIX OUTCOMES FOR AN AI-DRIVEN SDLC</text>
+<text x="40" y="108" font-size="18" fill="#6a6d78">Define the rules once, version them, roll them out to every repo, and measure the result.</text>
+<rect x="40" y="148" width="426" height="320" rx="16" fill="#f7f7f8"/>
+<circle cx="84" cy="196" r="20" fill="#5700ff"/><text x="84" y="203" font-size="18" text-anchor="middle" fill="#fff">1</text>
+<text x="68" y="260" font-size="24" fill="#000">TRACEABILITY</text>
+<text x="68" y="292" font-size="16" fill="#6a6d78">Every change traces from requirement to release.</text>
+<line x1="68" y1="324" x2="438" y2="324" stroke="#e4e4ea"/>
+<rect x="68" y="344" width="104" height="24" rx="12" fill="#cdbbff"/><text x="120" y="361" font-size="11.5" font-weight="600" letter-spacing="1" text-anchor="middle" fill="#3d0099">IN THE KIT</text>
+<circle cx="74" cy="399" r="3.5" fill="#5700ff"/><text x="86" y="404" font-size="15.5" fill="#000">intent → spec → plan, versioned in git</text>
+<circle cx="74" cy="429" r="3.5" fill="#5700ff"/><text x="86" y="434" font-size="15.5" fill="#000">AI-assisted commits tagged for audit</text>
+<rect x="487" y="148" width="426" height="320" rx="16" fill="#f7f7f8"/>
+<circle cx="531" cy="196" r="20" fill="#5700ff"/><text x="531" y="203" font-size="18" text-anchor="middle" fill="#fff">2</text>
+<text x="515" y="260" font-size="24" fill="#000">HUMAN CONTROL BY RISK</text>
+<text x="515" y="292" font-size="16" fill="#6a6d78">Risk decides the review, not volume.</text>
+<line x1="515" y1="324" x2="885" y2="324" stroke="#e4e4ea"/>
+<rect x="515" y="344" width="104" height="24" rx="12" fill="#cdbbff"/><text x="567" y="361" font-size="11.5" font-weight="600" letter-spacing="1" text-anchor="middle" fill="#3d0099">IN THE KIT</text>
+<circle cx="521" cy="399" r="3.5" fill="#5700ff"/><text x="533" y="404" font-size="15.5" fill="#000">Plan approved before any code</text>
+<circle cx="521" cy="429" r="3.5" fill="#5700ff"/><text x="533" y="434" font-size="15.5" fill="#000">Code owners + merge ruleset on main</text>
+<rect x="934" y="148" width="426" height="320" rx="16" fill="#f7f7f8"/>
+<circle cx="978" cy="196" r="20" fill="#5700ff"/><text x="978" y="203" font-size="18" text-anchor="middle" fill="#fff">3</text>
+<text x="962" y="260" font-size="24" fill="#000">AGENT GUARDRAILS</text>
+<text x="962" y="292" font-size="16" fill="#6a6d78">Least privilege for AI. It never handles credentials.</text>
+<line x1="962" y1="324" x2="1332" y2="324" stroke="#e4e4ea"/>
+<rect x="962" y="344" width="104" height="24" rx="12" fill="#cdbbff"/><text x="1014" y="361" font-size="11.5" font-weight="600" letter-spacing="1" text-anchor="middle" fill="#3d0099">IN THE KIT</text>
+<circle cx="968" cy="399" r="3.5" fill="#5700ff"/><text x="980" y="404" font-size="15.5" fill="#000">Payments, auth, KYC, security locked</text>
+<circle cx="968" cy="429" r="3.5" fill="#5700ff"/><text x="980" y="434" font-size="15.5" fill="#000">Credentials blocked in chat, code, commits</text>
+<rect x="40" y="490" width="426" height="320" rx="16" fill="#f7f7f8"/>
+<circle cx="84" cy="538" r="20" fill="#5700ff"/><text x="84" y="545" font-size="18" text-anchor="middle" fill="#fff">4</text>
+<text x="68" y="602" font-size="24" fill="#000">ONE QUALITY BAR</text>
+<text x="68" y="634" font-size="16" fill="#6a6d78">Same checks for human and AI code.</text>
+<line x1="68" y1="666" x2="438" y2="666" stroke="#e4e4ea"/>
+<rect x="68" y="686" width="104" height="24" rx="12" fill="#cdbbff"/><text x="120" y="703" font-size="11.5" font-weight="600" letter-spacing="1" text-anchor="middle" fill="#3d0099">IN THE KIT</text>
+<circle cx="74" cy="741" r="3.5" fill="#5700ff"/><text x="86" y="746" font-size="15.5" fill="#000">Format, analyze, tests, spec, secrets</text>
+<circle cx="74" cy="771" r="3.5" fill="#5700ff"/><text x="86" y="776" font-size="15.5" fill="#000">AI review on the exact lines, never approves</text>
+<rect x="487" y="490" width="426" height="320" rx="16" fill="#f7f7f8"/>
+<circle cx="531" cy="538" r="20" fill="#5700ff"/><text x="531" y="545" font-size="18" text-anchor="middle" fill="#fff">5</text>
+<text x="515" y="602" font-size="24" fill="#000">MEASURABLE</text>
+<text x="515" y="634" font-size="16" fill="#6a6d78">Evidence that AI code is as safe as human code.</text>
+<line x1="515" y1="666" x2="885" y2="666" stroke="#e4e4ea"/>
+<rect x="515" y="686" width="104" height="24" rx="12" fill="#cdbbff"/><text x="567" y="703" font-size="11.5" font-weight="600" letter-spacing="1" text-anchor="middle" fill="#3d0099">IN THE KIT</text>
+<circle cx="521" cy="741" r="3.5" fill="#5700ff"/><text x="533" y="746" font-size="15.5" fill="#000">Every PR tagged by risk level and AI use</text>
+<circle cx="521" cy="771" r="3.5" fill="#5700ff"/><text x="533" y="776" font-size="15.5" fill="#000">Monthly AI-vs-human quality report</text>
+<rect x="934" y="490" width="426" height="320" rx="16" fill="#f7f7f8"/>
+<circle cx="978" cy="538" r="20" fill="#5700ff"/><text x="978" y="545" font-size="18" text-anchor="middle" fill="#fff">6</text>
+<text x="962" y="602" font-size="24" fill="#000">SCALES TO 100 ENGINEERS</text>
+<text x="962" y="634" font-size="16" fill="#6a6d78">Rules defined once, rolled out everywhere.</text>
+<line x1="962" y1="666" x2="1332" y2="666" stroke="#e4e4ea"/>
+<rect x="962" y="686" width="104" height="24" rx="12" fill="#cdbbff"/><text x="1014" y="703" font-size="11.5" font-weight="600" letter-spacing="1" text-anchor="middle" fill="#3d0099">IN THE KIT</text>
+<circle cx="968" cy="741" r="3.5" fill="#5700ff"/><text x="980" y="746" font-size="15.5" fill="#000">Rules, skills and gates travel with git</text>
+<circle cx="968" cy="771" r="3.5" fill="#5700ff"/><text x="980" y="776" font-size="15.5" fill="#000">One setup script, 10-minute onboarding</text>
+</svg>

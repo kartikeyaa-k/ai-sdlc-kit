@@ -2,6 +2,10 @@
 
 A working setup for a mobile team of ~100 Flutter developers using Claude Code across the **whole lifecycle**, from requirement to production and back, without lowering the bar a regulated bank needs.
 
+![Six outcomes for an AI-driven SDLC](docs/six-outcomes.svg)
+
+![What a leader needs every month](docs/leader-dashboard.svg)
+
 ![AI SDLC overview](docs/overview.svg)
 
 ![How a developer works with this kit](docs/developer-flow.svg)
