@@ -70,7 +70,7 @@ In Claude Code, on a feature branch:
 
 - **AI PR pipeline** green = the code meets the bar (format, analyze, tests, spec, risk).
 - **Review required** (GitHub ruleset) = waiting for a human approval; code owners must approve payments, auth, KYC and security paths.
-- No `ANTHROPIC_PR_REVIEW_KEY` secret? AI steps are skipped with a notice, everything else still runs.
+- AI steps (review, triage, scan) run when the repo variable `AI_REVIEW=on` and the secret `ANTHROPIC_PR_REVIEW_KEY` are set; otherwise they're skipped with a notice and everything else still runs.
 
 ## Rolling it out
 
