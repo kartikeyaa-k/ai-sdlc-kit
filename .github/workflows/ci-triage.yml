@@ -20,14 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - id: key
-        env: { KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+        env: { KEY: "${{ secrets.ANTHROPIC_API_KEY }}${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
         run: |
           if [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
-          else echo "::notice::ANTHROPIC_API_KEY not set: AI step skipped"; fi
+          else echo "::notice::No ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN secret: AI step skipped"; fi
       - uses: anthropics/claude-code-action@v1
         if: steps.key.outputs.ok == 'true'
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             Follow .claude/skills/ci-triage/SKILL.md for run ${{ github.event.workflow_run.id }}
             and comment on PR #${{ github.event.workflow_run.pull_requests[0].number }}.
