@@ -30,35 +30,43 @@ A working setup for a mobile team of ~100 Flutter developers using Claude Code a
 
 ## What's in the box
 
+Three parts, one GitHub repo, one version:
+
 ```
-CLAUDE.md                              team rules every Claude session reads
-specs/_template/{intent,spec,plan}.md  the three artifacts before code
-.claude/skills/                        intent · spec · plan · write-tests · pr-review · ci-triage · incident
-.claude/hooks/plan_gate.py             no app code before an approved plan
-.claude/hooks/protect_paths.py         AI can't edit payments / auth / KYC / security / CI
-.claude/hooks/block_secrets.py         blocks keys pasted into chat or written by the agent
-.githooks/pre-commit                   blocks commits containing keys
-scripts/setup.sh                       one-time laptop setup for a new developer
-.claude/settings.json                  allowed commands, denied files, hooks
-.github/workflows/ai-pr-pipeline.yml   quality (incl. dependency vulnerability scan) · spec-gate · secrets · agent-config · risk
-.github/workflows/ai-review.yml        Claude reviews every PR: summary + inline comments (never approves)
-.github/workflows/ci-triage.yml        Claude explains failed runs on the PR
+plugins/ai-sdlc/                       ① the Claude Code PLUGIN (what every developer installs)
+  .claude-plugin/plugin.json             name, version
+  skills/                                /ai-sdlc:intent · spec · plan · write-tests · pr-review · ci-triage · incident
+  hooks/hooks.json                       wires the 3 guards into every Claude session
+  hooks/plan_gate.py                     no app code before an approved plan
+  hooks/protect_paths.py                 AI can't edit payments / auth / KYC / security / CI
+  hooks/block_secrets.py                 blocks keys and customer data in chat, code and commands
+  scripts/                               risk score · spec gate · secret + PII scan · AI review · quality report
+  templates/{intent,spec,plan}.md        the three artifacts before code
+.claude-plugin/marketplace.json        makes this repo a plugin MARKETPLACE (install source)
+
+.github/workflows/ai-sdlc-pr.yml       ② SHARED CI: quality + OSV · spec-gate · secrets · risk · AI review
 .github/workflows/release.yml          build → named approver → staged rollout
-.github/workflows/weekly-scan.yml      codebase scan → one issue of draft intents (manual; add a cron for weekly)
-.github/CODEOWNERS                     owners for regulated paths, specs and the rules themselves
-scripts/risk_score.py                  touched paths → low / medium / high
-scripts/check_spec_link.py             spec gate used by CI
-scripts/incident_to_intent.py          ops loop: alert JSON → draft intent
-scripts/ai_metrics.py                  share of AI-assisted commits (audit trail)
-scripts/ai_quality_report.py           on-demand report: AI vs human by risk level (reviews, reverts, bugs)
-.github/workflows/ai-quality-report.yml run the report from the Actions tab
-docs/ai-data-policy.md                 approved models, retention, residency, data never sent to AI
-scripts/ai_review.py                   the PR reviewer: diff + checklist + rules → one Claude API call → comment
-scripts/secrets_scan.py                one secret scanner used by the hooks, pre-commit and CI
-org/managed-settings.json              org-wide policy pushed from the admin console
-docs/rollback.md                       the rollback runbook
-tests/                                 46 tests for every gate, hook and script
+.github/workflows/ai-quality-report.yml on-demand AI-vs-human report
+org/managed-settings.json              org-wide policy: forces the plugin on every laptop
+
+lib/ test/ specs/                      ③ EXAMPLE APP that uses ① and ② like any team repo would
+CLAUDE.md  .ai-sdlc.json  CODEOWNERS     its own rules, locked paths, owners
+.github/workflows/pr.yml                 calls the shared CI in a few lines
+docs/                                  data policy · rollback runbook · diagrams
+tests/                                 57 tests for every gate, hook and script
 ```
+
+## Install it
+
+| Who | How |
+|---|---|
+| One developer | `/plugin marketplace add kartikeyaa-k/ai-sdlc-kit` → `/plugin install ai-sdlc@ai-sdlc-kit` |
+| One repo (whole team) | commit `.claude/settings.json` with `extraKnownMarketplaces` + `enabledPlugins` (see this repo's) |
+| Whole company (100+ engineers) | same two keys in admin-console managed settings → every laptop gets it, can't be turned off |
+| CI in any repo | `uses: kartikeyaa-k/ai-sdlc-kit/.github/workflows/ai-sdlc-pr.yml@v1` + `secrets: inherit` |
+
+Each app repo only keeps what is its own: `CLAUDE.md`, `CODEOWNERS`, `.ai-sdlc.json` (its locked and plan-gated paths, risk rules), `specs/`.
+Change the rules once → bump the version → every repo and laptop picks it up.
 
 ## New developer: day 1
 
@@ -66,20 +74,20 @@ tests/                                 46 tests for every gate, hook and script
 1. git clone <repo> && cd <repo>
 2. ./scripts/setup.sh                      → checks tools, turns on the secret pre-commit, self-tests the gates
 3. Open in VS Code → Claude Code → sign in with the company account
-   (org policy arrives automatically from the admin console: org/managed-settings.json)
-4. Accept "trust this project's hooks" once → CLAUDE.md, skills and hooks are active
+   (org policy installs the ai-sdlc plugin automatically: org/managed-settings.json)
+4. Trust the folder once → CLAUDE.md + the plugin's skills and hooks are active
 ```
 
-Nothing to configure by hand: the rules live in the repo, so every `git pull` updates every laptop.
+Nothing to configure by hand: the plugin is versioned centrally, so one release updates every laptop.
 
 ## A developer's day
 
 ```
 git checkout -b feature/x
 "add X"            → Claude: blocked until there's an approved plan
-/intent  /spec  /plan  → Claude drafts; product owner + tech lead approve (Status: approved)
-"implement it"     → Claude codes + /write-tests; hooks keep it out of payments/auth/KYC and block secrets
-/pr-review         → self-review before the PR
+/ai-sdlc:intent · spec · plan → Claude drafts; product owner + tech lead approve (Status: approved)
+"implement it"     → Claude codes + /ai-sdlc:write-tests; hooks keep it out of payments/auth/KYC and block secrets
+/ai-sdlc:pr-review → self-review before the PR
 git push → PR      → CI: quality · spec · secrets · risk  +  AI review with inline comments
 human approves     → merge (ruleset blocks it otherwise)
 ```
@@ -90,14 +98,14 @@ human approves     → merge (ruleset blocks it otherwise)
 git clone https://github.com/kartikeyaa-k/ai-sdlc-kit && cd ai-sdlc-kit
 ./scripts/setup.sh
 git checkout -b feature/try
-claude            # or open the folder in VS Code → Claude Code
+claude            # trust the folder → the ai-sdlc plugin loads from this repo
 ```
 
 **Test 1: no plan, no code**
 ```
 You:     add a Transfer button on the home screen
 Claude:  🔒 Blocked: no approved plan for branch 'feature/try'
-You:     /intent → /spec → /plan     (Claude writes the three files)
+You:     /ai-sdlc:intent → /ai-sdlc:spec → /ai-sdlc:plan   (Claude writes the three files)
          set "Status: approved" in intent.md, spec.md and plan.md
 You:     implement it                 → ✅ Claude codes and writes tests
 ```
@@ -116,8 +124,8 @@ Claude:  🔒 Blocked: 'lib/features/kyc/id_check.dart' is protected
 
 **Under the hood**
 ```bash
-python3 -m unittest discover -s tests -v          # 46 tests: every gate, hook and script
-printf '12\t3\tlib/features/payments/transfer.dart\n' | python3 scripts/risk_score.py   # risk: high
+python3 -m unittest discover -s tests -v          # 57 tests: every gate, hook and script
+printf '12\t3\tlib/features/payments/transfer.dart\n' | python3 plugins/ai-sdlc/scripts/risk_score.py   # risk: high
 ```
 
 ## Credentials and customer data stay out of AI
@@ -135,19 +143,20 @@ The agent also can't read `.env`, keystores or signing files (`.claude/settings.
 
 1. **Week 1**: org settings + `CLAUDE.md` + CI quality job. One bar, no new process.
 2. **Week 2**: intent/spec/plan on one pilot team; gates in report-only mode.
-3. **Week 3–4**: plan gate + spec gate + risk gate on for the pilot; tune `RULES` with feature leads.
+3. **Week 3–4**: plan gate + spec gate + risk gate on for the pilot; tune `.ai-sdlc.json` with feature leads.
 4. **Then**: expand team by team. Track cycle time, review time, AI share and escaped defects per risk level.
 
 ## Design choices
 
 - **Humans above the loop.** AI never approves a spec, a PR or a release.
 - **Rules are data.** Risk paths, protected paths and owners are lists changed by PR.
-- **The rules guard themselves.** Changes to `CLAUDE.md`, `.claude/` or CI are owned by staff engineers and re-run the gate tests.
+- **The rules guard themselves.** Changes to `CLAUDE.md`, `.ai-sdlc.json`, the plugin or CI are owned by staff engineers and re-run the gate tests.
 - **No bypass.** Incidents and hotfixes go through the same loop, faster, not around it.
 
 ## Before production
 
-- Set `ANTHROPIC_PR_REVIEW_KEY` as a repo secret (or use keyless OIDC federation); pin action versions.
+- Tag a release (`v1`) and pin `@v1` in callers and in managed settings.
+- Set `ANTHROPIC_PR_REVIEW_KEY` as an org secret (or use keyless OIDC federation); pin action versions.
 - Ruleset on `main`: 1 approval + code-owner review (already on in this repo); add `quality` and `spec-gate` as required checks.
 - Add required reviewers to the `production` environment.
 - Replace the demo owner in `CODEOWNERS` with real teams, and the release upload step with the real one.

@@ -6,12 +6,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "plugins" / "ai-sdlc" / "scripts"))
 
 import secrets_scan  # noqa: E402
 
-HOOK = ROOT / ".claude" / "hooks" / "block_secrets.py"
-PROTECT = ROOT / ".claude" / "hooks" / "protect_paths.py"
+HOOK = ROOT / "plugins" / "ai-sdlc" / "hooks" / "block_secrets.py"
+PROTECT = ROOT / "plugins" / "ai-sdlc" / "hooks" / "protect_paths.py"
 
 # Fake keys are assembled at runtime, so this file never contains one literally.
 FAKE = {
@@ -89,7 +89,7 @@ class PreCommitTest(unittest.TestCase):
             git("init", "-q")
             Path(t, "config.dart").write_text(f"const k = '{FAKE['anthropic']}';\n")
             git("add", ".")
-            p = subprocess.run([sys.executable, str(ROOT / "scripts" / "secrets_scan.py"), "--staged"],
+            p = subprocess.run([sys.executable, str(ROOT / "plugins" / "ai-sdlc" / "scripts" / "secrets_scan.py"), "--staged"],
                                cwd=t, capture_output=True, text=True)
             self.assertEqual(p.returncode, 1)
             self.assertIn("Anthropic API key", p.stdout)

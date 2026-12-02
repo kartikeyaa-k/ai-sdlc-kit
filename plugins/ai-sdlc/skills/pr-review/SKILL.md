@@ -5,8 +5,10 @@ description: Review the current branch's diff against main before opening a PR, 
 
 # PR self-review
 
+Plugin files (templates/, scripts/) sit two folders above this skill's base directory.
+
 1. Run `git diff origin/main...HEAD --stat`, then read the full diff.
-2. Run `git diff --numstat origin/main...HEAD | python3 scripts/risk_score.py` and report the risk level.
+2. Run `git diff --numstat origin/main...HEAD | python3 <plugin>/scripts/risk_score.py` and report the risk level.
 3. Check every item. Report only real problems, each with file:line and a concrete fix.
 
 ## Checklist

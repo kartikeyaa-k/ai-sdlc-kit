@@ -7,7 +7,7 @@ Usage:
 
 Output: a risk level (low | medium | high), a score, and the reasons.
 CI uses the level to decide how much human review a PR needs.
-Rules live in RULES below, so a team can tune them without touching logic.
+Rules come from the repo's .ai-sdlc.json (defaults in kit_config.py).
 """
 from __future__ import annotations
 
@@ -16,22 +16,13 @@ import fnmatch
 import json
 import sys
 from dataclasses import dataclass, field
+from pathlib import Path
 
-# Path patterns -> points. Regulated banking code scores highest.
-RULES: list[tuple[str, int, str]] = [
-    ("lib/features/payments/**", 50, "touches payments"),
-    ("lib/features/auth/**", 50, "touches authentication"),
-    ("lib/features/kyc/**", 50, "touches KYC / identity"),
-    ("lib/core/security/**", 50, "touches security / crypto"),
-    ("lib/core/network/**", 25, "touches networking layer"),
-    ("lib/core/storage/**", 25, "touches local storage"),
-    ("pubspec.yaml", 20, "changes dependencies"),
-    ("android/**", 15, "touches native Android"),
-    ("ios/**", 15, "touches native iOS"),
-    (".github/**", 20, "changes CI / review rules"),
-    (".claude/**", 20, "changes AI agent rules"),
-    ("CLAUDE.md", 20, "changes AI agent rules"),
-]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kit_config  # noqa: E402
+
+RULES = [tuple(r) for r in kit_config.load()["risk_rules"]]
+
 
 LOW_RISK_GLOBS = ["test/**", "**/*_test.dart", "docs/**", "specs/**", "*.md"]
 

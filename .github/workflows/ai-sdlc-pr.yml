@@ -1,0 +1,99 @@
+name: ai-sdlc PR checks (shared)
+
+# Shared, versioned PR pipeline. Any repo calls it in a few lines:
+#
+#   jobs:
+#     ai-sdlc:
+#       uses: kartikeyaa-k/ai-sdlc-kit/.github/workflows/ai-sdlc-pr.yml@main
+#       with: { kit-ref: main }
+#       secrets: inherit
+#
+# The caller keeps only its own config: CLAUDE.md, CODEOWNERS, .ai-sdlc.json, specs/.
+on:
+  workflow_call:
+    inputs:
+      kit-ref: { type: string, default: main, description: "Version of the kit to run" }
+      flutter: { type: boolean, default: true, description: "Run Flutter quality checks" }
+      pr: { type: string, default: "", description: "PR number (for manual runs)" }
+    secrets:
+      ANTHROPIC_PR_REVIEW_KEY: { required: false }
+
+env:
+  BASE: ${{ github.base_ref || 'main' }}
+  PR: ${{ inputs.pr || github.event.pull_request.number }}
+  KIT: .ai-sdlc-kit/plugins/ai-sdlc/scripts
+
+jobs:
+  quality:
+    if: inputs.flutter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter pub get
+      - name: Dependency vulnerability scan (OSV)
+        run: |
+          curl -sSfL -o osv-scanner https://github.com/google/osv-scanner/releases/latest/download/osv-scanner_linux_amd64
+          chmod +x osv-scanner
+          ./osv-scanner scan source --lockfile=pubspec.lock
+      - run: dart format --set-exit-if-changed lib test
+      - run: flutter analyze --fatal-infos
+      - run: flutter test --coverage
+
+  spec-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/checkout@v5
+        with: { repository: kartikeyaa-k/ai-sdlc-kit, ref: "${{ inputs.kit-ref }}", path: .ai-sdlc-kit }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json body -q .body > /tmp/body.txt
+          git diff --name-only "origin/$BASE...HEAD" > /tmp/changed.txt
+          python3 "$KIT/check_spec_link.py" --body-file /tmp/body.txt --changed-file /tmp/changed.txt
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/checkout@v5
+        with: { repository: kartikeyaa-k/ai-sdlc-kit, ref: "${{ inputs.kit-ref }}", path: .ai-sdlc-kit }
+      - run: python3 "$KIT/secrets_scan.py" --diff "origin/$BASE...HEAD"
+
+  risk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/checkout@v5
+        with: { repository: kartikeyaa-k/ai-sdlc-kit, ref: "${{ inputs.kit-ref }}", path: .ai-sdlc-kit }
+      - id: score
+        run: |
+          git diff --numstat "origin/$BASE...HEAD" > /tmp/numstat.txt
+          python3 "$KIT/risk_score.py" --numstat-file /tmp/numstat.txt --json > /tmp/risk.json
+          echo "level=$(python3 -c 'import json;print(json.load(open("/tmp/risk.json"))["level"])')" >> "$GITHUB_OUTPUT"
+          python3 "$KIT/risk_score.py" --numstat-file /tmp/numstat.txt >> "$GITHUB_STEP_SUMMARY"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          LEVEL: ${{ steps.score.outputs.level }}
+        run: |
+          for l in low medium high; do gh label create "risk:$l" --force -R "$GITHUB_REPOSITORY" >/dev/null; done
+          gh pr edit "$PR" -R "$GITHUB_REPOSITORY" \
+            --remove-label risk:low --remove-label risk:medium --remove-label risk:high \
+            --add-label "risk:$LEVEL"
+
+  ai-review:
+    needs: risk
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: { repository: kartikeyaa-k/ai-sdlc-kit, ref: "${{ inputs.kit-ref }}", path: .ai-sdlc-kit }
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_PR_REVIEW_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$KIT/ai_review.py" --pr "$PR"

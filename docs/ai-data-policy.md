@@ -23,7 +23,7 @@ What the AI is allowed to see, where it is processed, and how that is enforced.
 
 1. Stop. Don't paste it again "to fix it".
 2. Rotate the credential, or report the personal-data exposure to the security and privacy team the same day.
-3. Add the pattern to `scripts/secrets_scan.py` so the hooks and CI catch it next time.
+3. Add the pattern to `plugins/ai-sdlc/scripts/secrets_scan.py` so the hooks and CI catch it next time.
 
 ## Audit
 

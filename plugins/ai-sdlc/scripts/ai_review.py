@@ -20,7 +20,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+KIT = Path(__file__).resolve().parents[1]   # plugin root
+REPO = Path.cwd()                           # the app repo being reviewed
 MODEL = os.environ.get("AI_REVIEW_MODEL", "claude-sonnet-5-5")
 MAX_DIFF_CHARS = 60_000
 HEADER = "🤖 **AI review** (Claude, automated: advisory only, humans approve)"
@@ -147,13 +148,13 @@ def main() -> int:
 
     meta = json.loads(gh("pr", "view", a.pr, "--json", "title,body,files,headRefOid"))
     numstat = "\n".join(f"{f['additions']}\t{f['deletions']}\t{f['path']}" for f in meta.get("files", []))
-    risk = subprocess.run([sys.executable, str(ROOT / "scripts/risk_score.py")], input=numstat,
+    risk = subprocess.run([sys.executable, str(KIT / "scripts/risk_score.py")], input=numstat,
                           capture_output=True, text=True).stdout.strip()
     diff = gh("pr", "diff", a.pr)
     prompt = build_prompt(
         diff,
-        (ROOT / ".claude/skills/pr-review/SKILL.md").read_text(encoding="utf-8"),
-        (ROOT / "CLAUDE.md").read_text(encoding="utf-8"),
+        (KIT / "skills/pr-review/SKILL.md").read_text(encoding="utf-8"),
+        ((REPO / "CLAUDE.md").read_text(encoding="utf-8") if (REPO / "CLAUDE.md").is_file() else ""),
         meta.get("title", ""), meta.get("body") or "", risk,
     )
     summary, comments = parse_review(call_claude(prompt, key))
@@ -161,7 +162,7 @@ def main() -> int:
     body = f"{HEADER}\n\n{summary.strip()}"
     if other:
         body += "\n\n**Other notes**\n" + "\n".join(other)
-    body += f"\n\n<sub>Model: {MODEL} · checklist: .claude/skills/pr-review · {len(inline)} inline comment(s)</sub>"
+    body += f"\n\n<sub>Model: {MODEL} · checklist: ai-sdlc plugin /pr-review · {len(inline)} inline comment(s)</sub>"
 
     if a.dry_run:
         print(body)

@@ -10,7 +10,7 @@ Status: draft            <!-- draft | approved (engineer + reviewer agree before
 3. ...
 
 ## Expected risk
-<!-- low | medium | high, with the reason (see scripts/risk_score.py rules). -->
+<!-- low | medium | high, with the reason (see the repo's .ai-sdlc.json risk rules). -->
 
 ## Rollout
 <!-- Feature flag name, staged rollout %, how to turn it off. -->

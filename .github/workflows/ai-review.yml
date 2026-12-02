@@ -1,10 +1,7 @@
-name: AI review
+name: AI review (manual)
 
-# One Claude API call per PR → one advisory comment. Never approves.
-# Run it by hand for any PR from the Actions tab (Run workflow → PR number).
+# Re-run the AI review for any PR: Actions → AI review (manual) → Run workflow.
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
     inputs:
       pr:
@@ -17,12 +14,10 @@ permissions:
 
 jobs:
   review:
-    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_PR_REVIEW_KEY }}
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number || inputs.pr }}
-        run: python3 scripts/ai_review.py --pr "$PR"
+        run: python3 plugins/ai-sdlc/scripts/ai_review.py --pr "${{ inputs.pr }}"

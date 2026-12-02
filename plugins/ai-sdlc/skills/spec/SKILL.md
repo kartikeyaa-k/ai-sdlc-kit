@@ -5,9 +5,11 @@ description: Write specs/<slug>/spec.md from an approved intent, as testable Giv
 
 # Write a spec
 
+Plugin files (templates/, scripts/) sit two folders above this skill's base directory.
+
 1. Read `specs/<slug>/intent.md`. If it isn't `Status: approved`, stop and say so.
 2. Read the feature's existing code to learn current behaviour and contracts.
-3. Copy `specs/_template/spec.md` and fill it in:
+3. Copy the plugin's `templates/spec.md` and fill it in:
    - every behaviour as Given / When / Then (each becomes a test)
    - edge cases: offline, timeout, double tap, expired session
    - contracts: endpoints, payloads, flags

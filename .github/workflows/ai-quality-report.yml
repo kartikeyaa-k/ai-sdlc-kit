@@ -22,4 +22,4 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           DAYS: ${{ inputs.days }}
-        run: python3 scripts/ai_quality_report.py --days "$DAYS" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python3 plugins/ai-sdlc/scripts/ai_quality_report.py --days "$DAYS" | tee -a "$GITHUB_STEP_SUMMARY"

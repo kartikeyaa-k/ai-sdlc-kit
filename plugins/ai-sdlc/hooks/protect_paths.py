@@ -3,26 +3,17 @@
 
 Claude Code sends the tool call as JSON on stdin. Exit code 2 blocks the
 call and shows stderr to the agent, so it explains and asks a human instead.
-Protected = code a human must write or approve first (regulated paths,
-secrets, CI and review rules).
+Protected paths come from the repo's .ai-sdlc.json (defaults in kit_config.py):
+regulated code, secrets, CI and review rules.
 """
 import fnmatch
 import json
 import sys
+from pathlib import Path
 
-PROTECTED = [
-    "lib/core/security/*",
-    "lib/features/payments/*",
-    "lib/features/auth/*",
-    "lib/features/kyc/*",
-    ".github/workflows/*",
-    ".github/CODEOWNERS",
-    "*.env",
-    "*.jks",
-    "*.keystore",
-    "ios/Runner/GoogleService-Info.plist",
-    "android/app/google-services.json",
-]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import kit_config  # noqa: E402
+
 
 
 def main() -> int:
@@ -34,7 +25,7 @@ def main() -> int:
     cwd = event.get("cwd", "")
     if cwd and path.startswith(cwd.rstrip("/") + "/"):
         path = path[len(cwd.rstrip("/")) + 1:]
-    for pattern in PROTECTED:
+    for pattern in kit_config.load(cwd or None)["protected_paths"]:
         if fnmatch.fnmatch(path, pattern) or fnmatch.fnmatch(path, pattern.rstrip("*") + "**"):
             print(
                 f"Blocked: '{path}' is protected ({pattern}). "

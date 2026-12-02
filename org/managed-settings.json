@@ -1,5 +1,5 @@
 {
-  "_comment": "Org layer. Pushed from the admin console (server-managed settings) or deployed by MDM. Developers cannot override it.",
+  "_comment": "Org layer. Pushed from the admin console (server-managed settings) or deployed by MDM. Developers cannot override it. Installs the ai-sdlc plugin on every laptop and only allows the company's marketplace.",
   "permissions": {
     "deny": [
       "Read(**/.env)",
@@ -12,5 +12,22 @@
   },
   "env": {
     "CLAUDE_CODE_ENABLE_TELEMETRY": "1"
-  }
+  },
+  "extraKnownMarketplaces": {
+    "ai-sdlc-kit": {
+      "source": {
+        "source": "github",
+        "repo": "kartikeyaa-k/ai-sdlc-kit"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "ai-sdlc@ai-sdlc-kit": true
+  },
+  "strictKnownMarketplaces": [
+    {
+      "source": "github",
+      "repo": "kartikeyaa-k/ai-sdlc-kit"
+    }
+  ]
 }

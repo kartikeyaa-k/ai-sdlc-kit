@@ -33,5 +33,5 @@ jobs:
             --model claude-sonnet-5-5
             --allowedTools "Read,Grep,Glob,Bash(gh run view:*),Bash(gh pr comment:*)"
           prompt: |
-            Follow .claude/skills/ci-triage/SKILL.md for run ${{ github.event.workflow_run.id }}
+            Follow plugins/ai-sdlc/skills/ci-triage/SKILL.md for run ${{ github.event.workflow_run.id }}
             and comment on PR #${{ github.event.workflow_run.pull_requests[0].number }}.
