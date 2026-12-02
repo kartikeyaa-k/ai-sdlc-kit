@@ -8,6 +8,8 @@ A working setup for a mobile team of ~100 Flutter developers using Claude Code a
 
 **The idea.** Agents do the work at every stage. Humans set intent and own each gate. Every stage leaves a file in git, so the trail is complete.
 
+![How a developer works with this repo](docs/developer-flow.svg)
+
 ![The loop](docs/loop.svg)
 
 ## The lifecycle, stage by stage
