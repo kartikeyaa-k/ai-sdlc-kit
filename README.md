@@ -18,7 +18,7 @@ A working setup for a mobile team of ~100 Flutter developers using Claude Code a
 | **Design** | `/spec` writes Given/When/Then behaviours, marks unknowns `[NEEDS CLARIFICATION]` | `spec.md` | Tech lead approves; open questions block merge |
 | **Build** | `/plan` lists tests first, files, risk, flag, rollback; then code | `plan.md` + code | **Plan gate hook**: no edits in `lib/` until the plan is approved. **Protect hook**: AI can't edit payments / security / CI |
 | **Test** | Writes tests from the spec (`/write-tests`), runs them, fixes | tests | CI: format, analyze, tests: same bar for human and AI code |
-| **Review** | `/pr-review` locally; AI reviewer comments on every PR | PR | **Spec gate**: PR must link an approved spec. **Risk gate**: 1 approval, 2 + code owner when risk is high |
+| **Review** | `/pr-review` locally; AI reviewer comments on every PR | PR | **Spec gate**: PR must link an approved spec. **Approval rule**: every PR needs a human approval; code owners must approve regulated paths. Risk label tells reviewers how hard to look |
 | **Deploy** | Triages failed CI runs and comments the likely cause | tag | `production` environment: a named human approves; staged rollout; rehearsed rollback |
 | **Maintain** | Codebase scan (on demand, or weekly with a cron); `/incident` turns a crash into a new draft intent | issue / intent | Findings restart at Plan; no hotfix bypass |
 
@@ -32,7 +32,6 @@ specs/_template/{intent,spec,plan}.md  the three artifacts before code
 .claude/hooks/protect_paths.py         AI can't edit payments / security / CI / secrets
 .claude/settings.json                  allowed commands, denied files, hooks
 .github/workflows/ai-pr-pipeline.yml   quality · spec-gate · agent-config · risk · ai-review
-.github/workflows/merge-gate.yml       human approvals scale with risk (red until approved)
 .github/workflows/ci-triage.yml        Claude explains failed runs on the PR
 .github/workflows/release.yml          build → named approver → staged rollout
 .github/workflows/weekly-scan.yml      codebase scan → one issue of draft intents (manual; add a cron for weekly)
@@ -70,8 +69,8 @@ In Claude Code, on a feature branch:
 ## Reading the checks on a PR
 
 - **AI PR pipeline** green = the code meets the bar (format, analyze, tests, spec, risk).
-- **Merge gate** red = waiting for enough *human* approvals for its risk level. That's the control working.
-- No `ANTHROPIC_PR_REVIEW_KEY` / `CLAUDE_CODE_OAUTH_TOKEN` secret? AI steps are skipped with a notice, everything else still runs.
+- **Review required** (GitHub ruleset) = waiting for a human approval; code owners must approve payments, auth, KYC and security paths.
+- No `ANTHROPIC_PR_REVIEW_KEY` secret? AI steps are skipped with a notice, everything else still runs.
 
 ## Rolling it out
 
@@ -89,7 +88,7 @@ In Claude Code, on a feature branch:
 
 ## Before production
 
-- Set `ANTHROPIC_PR_REVIEW_KEY` (API) or `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) as a repo secret; pin action versions.
-- Branch protection: require `quality`, `spec-gate`, `gate` and code-owner review.
+- Set `ANTHROPIC_PR_REVIEW_KEY` as a repo secret (or use keyless OIDC federation); pin action versions.
+- Ruleset on `main`: 1 approval + code-owner review (already on in this repo); add `quality` and `spec-gate` as required checks.
 - Add required reviewers to the `production` environment.
 - Replace `@org/...` teams and the release upload step with real ones.
