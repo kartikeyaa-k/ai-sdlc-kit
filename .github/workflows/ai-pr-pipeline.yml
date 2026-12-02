@@ -86,6 +86,9 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --allowedTools "Read,Grep,Glob,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr comment:*),Bash(git diff:*),Bash(python3 scripts/risk_score.py:*)"
           prompt: |
             Review PR #${{ github.event.pull_request.number }} using .claude/skills/pr-review/SKILL.md
             and the rules in CLAUDE.md. Post one review comment with blockers and suggestions,
