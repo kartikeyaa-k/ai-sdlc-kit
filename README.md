@@ -20,7 +20,7 @@ A working setup for a mobile team of ~100 Flutter developers using Claude Code a
 | **Test** | Writes tests from the spec (`/write-tests`), runs them, fixes | tests | CI: format, analyze, tests: same bar for human and AI code |
 | **Review** | `/pr-review` locally; AI reviewer comments on every PR | PR | **Spec gate**: PR must link an approved spec. **Risk gate**: 1 approval, 2 + code owner when risk is high |
 | **Deploy** | Triages failed CI runs and comments the likely cause | tag | `production` environment: a named human approves; staged rollout; rehearsed rollback |
-| **Maintain** | Weekly scan; `/incident` turns a crash into a new draft intent | issue / intent | Findings restart at Plan; no hotfix bypass |
+| **Maintain** | Codebase scan (on demand, or weekly with a cron); `/incident` turns a crash into a new draft intent | issue / intent | Findings restart at Plan; no hotfix bypass |
 
 ## What's in the box
 
@@ -31,10 +31,11 @@ specs/_template/{intent,spec,plan}.md  the three artifacts before code
 .claude/hooks/plan_gate.py             no app code before an approved plan
 .claude/hooks/protect_paths.py         AI can't edit payments / security / CI / secrets
 .claude/settings.json                  allowed commands, denied files, hooks
-.github/workflows/ai-pr-pipeline.yml   quality · spec-gate · agent-config · risk · ai-review · gate
+.github/workflows/ai-pr-pipeline.yml   quality · spec-gate · agent-config · risk · ai-review
+.github/workflows/merge-gate.yml       human approvals scale with risk (red until approved)
 .github/workflows/ci-triage.yml        Claude explains failed runs on the PR
 .github/workflows/release.yml          build → named approver → staged rollout
-.github/workflows/weekly-scan.yml      scheduled scan → one issue of draft intents
+.github/workflows/weekly-scan.yml      codebase scan → one issue of draft intents (manual; add a cron for weekly)
 .github/CODEOWNERS                     owners for regulated paths, specs and the rules themselves
 scripts/risk_score.py                  touched paths → low / medium / high
 scripts/check_spec_link.py             spec gate used by CI
@@ -65,6 +66,12 @@ In Claude Code, on a feature branch:
 2. Ask it to edit `lib/...` → **blocked** until you set `Status: approved` in `plan.md`
 3. Approve → it builds, `/write-tests`, `/pr-review`
 4. Open the PR with `Spec: specs/<slug>` → CI runs every gate
+
+## Reading the checks on a PR
+
+- **AI PR pipeline** green = the code meets the bar (format, analyze, tests, spec, risk).
+- **Merge gate** red = waiting for enough *human* approvals for its risk level. That's the control working.
+- No `ANTHROPIC_API_KEY` secret? AI steps are skipped with a notice, everything else still runs.
 
 ## Rolling it out
 

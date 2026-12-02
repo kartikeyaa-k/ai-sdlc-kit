@@ -1,0 +1,32 @@
+name: Merge gate
+
+# Human approvals scale with risk. Stays red until enough humans approve:
+# that's the control working, not a failure. Make "gate" a required check.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          level=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json labels \
+            -q '[.labels[].name | select(startswith("risk:"))][0] // "risk:low"')
+          approvals=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json reviews \
+            -q '[.reviews | group_by(.author.login)[] | last | select(.state=="APPROVED")] | length')
+          case "$level" in
+            risk:high) need=2 ;;  # code owner + one more senior
+            *)         need=1 ;;
+          esac
+          echo "$level → $approvals/$need approvals"
+          [ "$approvals" -ge "$need" ] || { echo "::error::Waiting for $need human approval(s) ($level)"; exit 1; }

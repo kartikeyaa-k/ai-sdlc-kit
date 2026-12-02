@@ -3,8 +3,6 @@ name: AI PR pipeline
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-  pull_request_review:
-    types: [submitted, dismissed]
 
 permissions:
   contents: read
@@ -14,7 +12,6 @@ permissions:
 jobs:
   # 1. Same quality bar for every PR, human or AI
   quality:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -27,7 +24,6 @@ jobs:
 
   # 1b. No app code without an approved intent → spec → plan
   spec-gate:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -41,7 +37,6 @@ jobs:
 
   # 1c. Agent rules changed? Prove the hooks and gates still behave
   agent-config:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -49,7 +44,6 @@ jobs:
 
   # 2. Score risk from touched paths, label the PR
   risk:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -72,7 +66,7 @@ jobs:
 
   # 3. AI reviewer comments on the diff (advisory, never approves)
   ai-review:
-    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -82,31 +76,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 0 }
+      - id: key
+        env: { KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+        run: |
+          if [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::ANTHROPIC_API_KEY not set: AI step skipped"; fi
       - uses: anthropics/claude-code-action@v1
+        if: steps.key.outputs.ok == 'true'
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: |
             Review PR #${{ github.event.pull_request.number }} using .claude/skills/pr-review/SKILL.md
             and the rules in CLAUDE.md. Post one review comment with blockers and suggestions,
             each tied to file:line. Do not approve or request changes; humans decide.
-
-  # 4. Merge gate: human approvals scale with risk (mark "gate" as a required check)
-  gate:
-    runs-on: ubuntu-latest
-    needs: [risk]
-    if: always()
-    steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          level=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json labels \
-            -q '[.labels[].name | select(startswith("risk:"))][0] // "risk:low"')
-          approvals=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json reviews \
-            -q '[.reviews | group_by(.author.login)[] | last | select(.state=="APPROVED")] | length')
-          case "$level" in
-            risk:high) need=2 ;;  # code owner + one more senior
-            *)         need=1 ;;
-          esac
-          echo "$level → $approvals/$need approvals"
-          [ "$approvals" -ge "$need" ] || { echo "::error::$level needs $need human approval(s)"; exit 1; }
