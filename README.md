@@ -32,9 +32,10 @@ specs/_template/{intent,spec,plan}.md  the three artifacts before code
 .claude/hooks/protect_paths.py         AI can't edit payments / auth / KYC / security / CI
 .claude/hooks/block_secrets.py         blocks keys pasted into chat or written by the agent
 .githooks/pre-commit                   blocks commits containing keys
+scripts/setup.sh                       one-time laptop setup for a new developer
 .claude/settings.json                  allowed commands, denied files, hooks
 .github/workflows/ai-pr-pipeline.yml   quality · spec-gate · secrets · agent-config · risk
-.github/workflows/ai-review.yml        Claude reviews every PR, posts one advisory comment
+.github/workflows/ai-review.yml        Claude reviews every PR: summary + inline comments (never approves)
 .github/workflows/ci-triage.yml        Claude explains failed runs on the PR
 .github/workflows/release.yml          build → named approver → staged rollout
 .github/workflows/weekly-scan.yml      codebase scan → one issue of draft intents (manual; add a cron for weekly)
@@ -47,13 +48,37 @@ scripts/ai_review.py                   the PR reviewer: diff + checklist + rules
 scripts/secrets_scan.py                one secret scanner used by the hooks, pre-commit and CI
 org/managed-settings.json              org-wide policy pushed from the admin console
 docs/rollback.md                       the rollback runbook
-tests/                                 40 tests for every gate, hook and script
+tests/                                 46 tests for every gate, hook and script
+```
+
+## New developer: day 1
+
+```
+1. git clone <repo> && cd <repo>
+2. ./scripts/setup.sh                      → checks tools, turns on the secret pre-commit, self-tests the gates
+3. Open in VS Code → Claude Code → sign in with the company account
+   (org policy arrives automatically from the admin console: org/managed-settings.json)
+4. Accept "trust this project's hooks" once → CLAUDE.md, skills and hooks are active
+```
+
+Nothing to configure by hand: the rules live in the repo, so every `git pull` updates every laptop.
+
+## A developer's day
+
+```
+git checkout -b feature/x
+"add X"            → Claude: blocked until there's an approved plan
+/intent  /spec  /plan  → Claude drafts; product owner + tech lead approve (Status: approved)
+"implement it"     → Claude codes + /write-tests; hooks keep it out of payments/auth/KYC and block secrets
+/pr-review         → self-review before the PR
+git push → PR      → CI: quality · spec · secrets · risk  +  AI review with inline comments
+human approves     → merge (ruleset blocks it otherwise)
 ```
 
 ## Try it in 5 minutes
 
 ```bash
-python3 -m unittest discover -s tests -v          # 40 tests
+python3 -m unittest discover -s tests -v          # 46 tests
 git config core.hooksPath .githooks               # turn on the pre-commit secret check
 
 # Risk scoring

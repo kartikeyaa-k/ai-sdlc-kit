@@ -20,3 +20,37 @@ class BuildPromptTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+DIFF = """diff --git a/lib/a.dart b/lib/a.dart
+--- a/lib/a.dart
++++ b/lib/a.dart
+@@ -10,3 +10,4 @@ class A {
+   keep();
+-  old();
++  newOne();
++  another();
+"""
+
+
+class InlineCommentsTest(unittest.TestCase):
+    def test_diff_lines_maps_new_file_lines(self):
+        self.assertEqual(ai_review.diff_lines(DIFF), {"lib/a.dart": {10, 11, 12}})
+
+    def test_parse_review_json_with_fences(self):
+        text = '```json\n{"summary": "S", "comments": [{"path": "lib/a.dart", "line": 11, "body": "B"}]}\n```'
+        summary, comments = ai_review.parse_review(text)
+        self.assertEqual(summary, "S")
+        self.assertEqual(comments[0]["line"], 11)
+
+    def test_parse_review_falls_back_to_text(self):
+        self.assertEqual(ai_review.parse_review("plain review"), ("plain review", []))
+
+    def test_only_valid_lines_go_inline(self):
+        inline, other = ai_review.split_comments(
+            [{"path": "lib/a.dart", "line": 11, "body": "ok"},
+             {"path": "lib/a.dart", "line": 99, "body": "outside diff"}],
+            ai_review.diff_lines(DIFF))
+        self.assertEqual([c["line"] for c in inline], [11])
+        self.assertEqual(inline[0]["side"], "RIGHT")
+        self.assertIn("lib/a.dart:99", other[0])
