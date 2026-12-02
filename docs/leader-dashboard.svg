@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" width="1400" height="980" font-family="Inter, -apple-system, Helvetica Neue, Arial, sans-serif">
 <rect width="1400" height="980" fill="#ffffff"/>
-<text x="40" y="72" font-size="38" fill="#000">WHAT A LEADER NEEDS EVERY MONTH</text>
-<text x="40" y="108" font-size="18" fill="#6a6d78">Is AI-written code as safe as human code, and where is it not?</text>
-<rect x="1112" y="48" width="248" height="30" rx="15" fill="#cdbbff"/><text x="1236" y="68" font-size="12" font-weight="600" letter-spacing="1.2" text-anchor="middle" fill="#3d0099">SAMPLE MONTHLY REPORT</text>
+<text x="40" y="72" font-size="38" fill="#000">WHAT A LEADER SEES</text>
+<text x="40" y="108" font-size="18" fill="#6a6d78">Is AI-written code as safe as human code, and where is it not? Available anytime, on demand.</text>
+<rect x="1160" y="48" width="200" height="30" rx="15" fill="#cdbbff"/><text x="1260" y="68" font-size="12" font-weight="600" letter-spacing="1.2" text-anchor="middle" fill="#3d0099">SAMPLE REPORT</text>
 <rect x="40.0" y="140" width="318.75" height="150" rx="16" fill="#f7f7f8"/>
 <text x="64.0" y="178" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#6a6d78">AI-ASSISTED PRS</text>
 <text x="64.0" y="242" font-size="52" fill="#000">62%</text>
@@ -75,8 +75,8 @@
 <text x="740" y="708" font-size="15" fill="#6a6d78">1,240 PRs merged · 62% AI-assisted · every PR labelled</text>
 <text x="740" y="732" font-size="15" fill="#6a6d78">by risk level and AI use at review time</text>
 <rect x="40" y="790" width="1320" height="120" rx="16" fill="#f7f7f8"/><rect x="40" y="790" width="8" height="120" rx="4" fill="#5700ff"/>
-<text x="72" y="830" font-size="13" font-weight="600" letter-spacing="1.2" fill="#5700ff">WHAT IT TELLS YOU THIS MONTH</text>
+<text x="72" y="830" font-size="13" font-weight="600" letter-spacing="1.2" fill="#5700ff">WHAT IT TELLS YOU</text>
 <text x="72" y="864" font-size="19" fill="#000">AI code is as safe as human code on low and medium risk. On high-risk code its revert rate is higher (4.8% vs 3.1%).</text>
 <text x="72" y="892" font-size="19" fill="#000">Action: require a second senior reviewer for AI-assisted changes in payments, auth and KYC.</text>
-<text x="40" y="952" font-size="14" fill="#6a6d78">Sample figures for illustration. The real report is generated monthly from git history, PR reviews and CI results.</text>
+<text x="40" y="952" font-size="14" fill="#6a6d78">Sample figures for illustration. The real report is generated on demand from git history, PR reviews and issues.</text>
 </svg>

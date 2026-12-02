@@ -4,7 +4,7 @@ A working setup for a mobile team of ~100 Flutter developers using Claude Code a
 
 ![Six outcomes for an AI-driven SDLC](docs/six-outcomes.svg)
 
-![What a leader needs every month](docs/leader-dashboard.svg)
+![What a leader sees](docs/leader-dashboard.svg)
 
 ![AI SDLC overview](docs/overview.svg)
 
@@ -147,4 +147,9 @@ The agent also can't read `.env`, keystores or signing files (`.claude/settings.
 - Set `ANTHROPIC_PR_REVIEW_KEY` as a repo secret (or use keyless OIDC federation); pin action versions.
 - Ruleset on `main`: 1 approval + code-owner review (already on in this repo); add `quality` and `spec-gate` as required checks.
 - Add required reviewers to the `production` environment.
-- Replace `@org/...` teams and the release upload step with real ones.
+- Replace the demo owner in `CODEOWNERS` with real teams, and the release upload step with the real one.
+
+## Author
+
+Designed and built by **Kartikeya** ([@kartikeyaa-k](https://github.com/kartikeyaa-k)), December 2026.
+Shared for evaluation only: see [LICENSE](LICENSE).

@@ -1,19 +1,20 @@
+# Demo: every owner is the repo owner. In a real org, replace with teams, e.g. @your-org/mobile-payments.
 # Regulated / high-risk code: senior owners must approve
-/lib/features/payments/   @org/mobile-payments-owners
-/lib/features/auth/       @org/mobile-security-owners
-/lib/features/kyc/        @org/mobile-security-owners
-/lib/core/security/       @org/mobile-security-owners
+/lib/features/payments/   @kartikeyaa-k
+/lib/features/auth/       @kartikeyaa-k
+/lib/features/kyc/        @kartikeyaa-k
+/lib/core/security/       @kartikeyaa-k
 
 # Platform layers
-/lib/core/                @org/mobile-platform
-/android/                 @org/mobile-platform
-/ios/                     @org/mobile-platform
-/pubspec.yaml             @org/mobile-platform
+/lib/core/                @kartikeyaa-k
+/android/                 @kartikeyaa-k
+/ios/                     @kartikeyaa-k
+/pubspec.yaml             @kartikeyaa-k
 
 # Specs: product + tech leads approve intent and spec
-/specs/                   @org/mobile-product-leads @org/mobile-tech-leads
+/specs/                   @kartikeyaa-k
 
 # The rules themselves: changes to how AI and review work
-/CLAUDE.md                @org/mobile-staff-engineers
-/.claude/                 @org/mobile-staff-engineers
-/.github/                 @org/mobile-staff-engineers
+/CLAUDE.md                @kartikeyaa-k
+/.claude/                 @kartikeyaa-k
+/.github/                 @kartikeyaa-k
