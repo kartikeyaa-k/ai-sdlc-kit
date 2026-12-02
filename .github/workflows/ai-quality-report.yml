@@ -1,0 +1,25 @@
+name: AI quality report
+
+# On demand: is AI-written code as safe as human code, and where is it not?
+# Actions → AI quality report → Run workflow. The result appears on the run page.
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Look back this many days"
+        default: "30"
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          DAYS: ${{ inputs.days }}
+        run: python3 plugins/ai-sdlc/scripts/ai_quality_report.py --days "$DAYS" | tee -a "$GITHUB_STEP_SUMMARY"

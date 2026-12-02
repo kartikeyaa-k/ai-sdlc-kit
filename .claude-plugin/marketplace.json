@@ -1,0 +1,16 @@
+{
+  "name": "ai-sdlc-kit",
+  "description": "AI SDLC guardrails for regulated mobile teams",
+  "owner": {
+    "name": "Kartikeya",
+    "url": "https://github.com/kartikeyaa-k"
+  },
+  "plugins": [
+    {
+      "name": "ai-sdlc",
+      "source": "./plugins/ai-sdlc",
+      "description": "Plan gate, locked regulated paths, credential and customer-data blocking, risk-scored PR review",
+      "version": "1.0.0"
+    }
+  ]
+}

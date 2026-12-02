@@ -16,7 +16,7 @@ Every developer's Claude reads this file. Change it via PR only (risk: medium).
 
 ## Never
 - Edit `lib/core/security/**`, `lib/features/{payments,auth,kyc}/**`, CI or CODEOWNERS (a hook blocks this; propose the change instead)
-- Put API keys, tokens or private keys in chat, code or commands (hooks block this; use CI secrets / a vault)
+- Put API keys, tokens, private keys or customer data (Emirates ID, IBAN, card numbers) in chat, code or commands (hooks block this; use a vault and synthetic test data)
 - Log or print PII, tokens, account numbers or card data
 - Add a dependency without saying why in the PR description
 - Disable a lint, test or check to make CI pass

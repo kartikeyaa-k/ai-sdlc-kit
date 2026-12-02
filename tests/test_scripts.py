@@ -5,12 +5,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "plugins" / "ai-sdlc" / "scripts"))
 
 import ai_metrics  # noqa: E402
 import risk_score  # noqa: E402
 
-HOOK = ROOT / ".claude" / "hooks" / "protect_paths.py"
+HOOK = ROOT / "plugins" / "ai-sdlc" / "hooks" / "protect_paths.py"
 
 
 class RiskScoreTest(unittest.TestCase):
@@ -76,3 +76,16 @@ class HookTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RepoConfigTest(unittest.TestCase):
+    def test_repo_config_adds_protected_path(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            Path(t, ".ai-sdlc.json").write_text(json.dumps({"protected_paths": ["lib/pay/*"]}))
+            event = {"cwd": t, "tool_name": "Edit", "tool_input": {"file_path": f"{t}/lib/pay/transfer.dart"}}
+            p = subprocess.run([sys.executable, str(HOOK)], input=json.dumps(event), capture_output=True, text=True)
+            self.assertEqual(p.returncode, 2)
+            event["tool_input"]["file_path"] = f"{t}/lib/features/payments/x.dart"  # default replaced by repo list
+            p = subprocess.run([sys.executable, str(HOOK)], input=json.dumps(event), capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0)

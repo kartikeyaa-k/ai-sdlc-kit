@@ -7,12 +7,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "plugins" / "ai-sdlc" / "scripts"))
 
 import check_spec_link  # noqa: E402
 import incident_to_intent  # noqa: E402
 
-PLAN_GATE = ROOT / ".claude" / "hooks" / "plan_gate.py"
+PLAN_GATE = ROOT / "plugins" / "ai-sdlc" / "hooks" / "plan_gate.py"
 
 
 def write_spec(root: Path, slug: str, intent="approved", spec="approved", plan="approved",

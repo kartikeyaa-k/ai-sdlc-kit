@@ -41,7 +41,7 @@
 <line x1="515" y1="666" x2="885" y2="666" stroke="#e4e4ea"/>
 <rect x="515" y="686" width="104" height="24" rx="12" fill="#cdbbff"/><text x="567" y="703" font-size="11.5" font-weight="600" letter-spacing="1" text-anchor="middle" fill="#3d0099">IN THE KIT</text>
 <circle cx="521" cy="741" r="3.5" fill="#5700ff"/><text x="533" y="746" font-size="15.5" fill="#000">Every PR tagged by risk level and AI use</text>
-<circle cx="521" cy="771" r="3.5" fill="#5700ff"/><text x="533" y="776" font-size="15.5" fill="#000">Monthly AI-vs-human quality report</text>
+<circle cx="521" cy="771" r="3.5" fill="#5700ff"/><text x="533" y="776" font-size="15.5" fill="#000">On-demand AI-vs-human quality report</text>
 <rect x="934" y="490" width="426" height="320" rx="16" fill="#f7f7f8"/>
 <circle cx="978" cy="538" r="20" fill="#5700ff"/><text x="978" y="545" font-size="18" text-anchor="middle" fill="#fff">6</text>
 <text x="962" y="602" font-size="24" fill="#000">SCALES TO 100 ENGINEERS</text>

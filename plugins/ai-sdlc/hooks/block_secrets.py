@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Claude Code hook: block secrets in prompts and in what the agent writes.
+"""Claude Code hook: block secrets and customer personal data in prompts and agent writes.
 
 UserPromptSubmit → scans the developer's message; exit 2 blocks and erases it.
 PreToolUse (Edit/Write/MultiEdit/Bash) → scans file content and commands.
@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from secrets_scan import find_secrets  # noqa: E402
 
 
@@ -31,8 +31,8 @@ def main() -> int:
         return 0
     kinds = ", ".join(sorted({name for name, _ in hits}))
     where = "your message" if event.get("hook_event_name") == "UserPromptSubmit" else "this change"
-    print(f"Blocked: {where} contains a secret ({kinds}). Never paste keys into chat or code: "
-          "use a secret manager or CI secrets, and rotate this key.", file=sys.stderr)
+    print(f"Blocked: {where} contains sensitive data ({kinds}). Never put credentials or customer "
+          "data into chat or code: use a vault / CI secrets, and synthetic test data.", file=sys.stderr)
     return 2
 
 

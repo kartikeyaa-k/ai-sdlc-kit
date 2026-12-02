@@ -14,10 +14,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import kit_config  # noqa: E402
 from sdlc import approved_plan_for_branch  # noqa: E402
 
-GATED_PREFIXES = ("lib/",)
 
 
 def current_branch(cwd: str) -> str | None:
@@ -42,7 +42,7 @@ def main() -> int:
     root = cwd.rstrip("/") + "/"
     if path.startswith(root):
         path = path[len(root):]
-    if not path.startswith(GATED_PREFIXES):
+    if not path.startswith(tuple(kit_config.load(cwd)["plan_gated_paths"])):
         return 0
     branch = current_branch(cwd)
     if branch is None:

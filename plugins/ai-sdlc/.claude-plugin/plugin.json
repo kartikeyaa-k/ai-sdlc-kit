@@ -1,0 +1,11 @@
+{
+  "name": "ai-sdlc",
+  "version": "1.0.0",
+  "description": "AI SDLC guardrails for regulated mobile teams: intent \u2192 spec \u2192 plan gate, locked regulated paths, credential and customer-data blocking, risk-scored review.",
+  "author": {
+    "name": "Kartikeya",
+    "url": "https://github.com/kartikeyaa-k"
+  },
+  "homepage": "https://github.com/kartikeyaa-k/ai-sdlc-kit",
+  "license": "Proprietary (evaluation only)"
+}

@@ -1,0 +1,31 @@
+name: AI PR pipeline
+
+# This repo uses the shared pipeline like any other repo would,
+# plus the kit's own self-tests.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:   # re-run the checks for a PR by hand (run on the PR's branch)
+    inputs:
+      pr:
+        description: "PR number"
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  ai-sdlc:
+    uses: ./.github/workflows/ai-sdlc-pr.yml
+    with:
+      kit-ref: ${{ github.head_ref || github.ref_name }}
+      pr: ${{ inputs.pr || '' }}
+    secrets: inherit
+
+  kit-self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s tests -v

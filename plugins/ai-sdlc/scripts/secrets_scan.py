@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find API keys, tokens and private keys in text.
+"""Find API keys, tokens, private keys and customer personal data in text.
 
 Used in four places so a secret is stopped before it spreads:
   1. Claude Code prompt hook   (developer pastes a key into the chat)
@@ -28,15 +28,44 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
 ]
 
 
+# Customer personal data that must never reach an AI model, code or git.
+PII_PATTERNS: list[tuple[str, re.Pattern]] = [
+    ("Emirates ID", re.compile(r"\b784[- ]?\d{4}[- ]?\d{7}[- ]?\d\b")),
+    ("IBAN (UAE)", re.compile(r"\bAE\d{2}(?:[ ]?\d){19}\b")),
+]
+CARD_RX = re.compile(r"\b(?:\d[ -]?){14,18}\d\b")
+
+
+def luhn_ok(digits: str) -> bool:
+    total, alt = 0, False
+    for ch in reversed(digits):
+        d = int(ch)
+        if alt:
+            d = d * 2 - 9 if d > 4 else d * 2
+        total += d
+        alt = not alt
+    return total % 10 == 0
+
+
+def card_numbers(text: str) -> list[str]:
+    out = []
+    for m in CARD_RX.finditer(text or ""):
+        digits = re.sub(r"[ -]", "", m.group(0))
+        if len(digits) in (15, 16) and digits[0] in "3456" and luhn_ok(digits):
+            out.append(m.group(0))
+    return out
+
+
 def mask(s: str) -> str:
     return s[:8] + "…" if len(s) > 8 else "…"
 
 
 def find_secrets(text: str) -> list[tuple[str, str]]:
     hits = []
-    for name, rx in PATTERNS:
+    for name, rx in PATTERNS + PII_PATTERNS:
         for m in rx.finditer(text or ""):
             hits.append((name, mask(m.group(0))))
+    hits += [("Payment card number", mask(c)) for c in card_numbers(text)]
     return hits
 
 
@@ -63,7 +92,7 @@ def main() -> int:
         print("Secret scan: BLOCKED")
         for name, preview in hits:
             print(f"  - {name}: {preview}")
-        print("Remove it, rotate the key, and keep secrets in a vault / CI secrets.")
+        print("Remove it. Keys: rotate and keep them in a vault / CI secrets. Customer data: use synthetic test data.")
         return 1
     print("Secret scan: clean")
     return 0
