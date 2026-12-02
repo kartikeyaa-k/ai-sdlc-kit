@@ -17,14 +17,14 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - id: key
-        env: { KEY: "${{ secrets.ANTHROPIC_API_KEY }}${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        env: { KEY: "${{ secrets.ANTHROPIC_PR_REVIEW_KEY }}${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
         run: |
           if [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
-          else echo "::notice::No ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN secret: AI step skipped"; fi
+          else echo "::notice::No ANTHROPIC_PR_REVIEW_KEY or CLAUDE_CODE_OAUTH_TOKEN secret: AI step skipped"; fi
       - uses: anthropics/claude-code-action@v1
         if: steps.key.outputs.ok == 'true'
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_PR_REVIEW_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: >-
             --model claude-sonnet-5-5
