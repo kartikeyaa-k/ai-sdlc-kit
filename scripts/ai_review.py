@@ -2,8 +2,8 @@
 """AI pull-request reviewer: one Claude API call, one PR comment.
 
 Reads the PR diff, applies the team checklist (.claude/skills/pr-review/SKILL.md)
-and rules (CLAUDE.md), and posts a single advisory comment. It never approves:
-humans decide.
+and rules (CLAUDE.md), and posts a GitHub review: a summary plus inline comments
+on the exact lines. The review is "COMMENT" only, never approve: humans decide.
 
 Env: ANTHROPIC_API_KEY, GH_TOKEN, GITHUB_REPOSITORY
 Usage: python3 scripts/ai_review.py --pr 1 [--dry-run]
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import os
 import subprocess
 import sys
@@ -61,9 +62,59 @@ Diff:{note}
 {diff}
 </diff>
 
-Write the review in GitHub markdown using the checklist's output format.
-Report only real problems, each tied to file:line with a concrete fix.
-Never approve or reject: humans decide. Be concise."""
+Reply with ONLY a JSON object, no code fences:
+{{
+  "summary": "<GitHub markdown review using the checklist's output format>",
+  "comments": [
+    {{"path": "<file path from the diff>", "line": <line number in the NEW file>, "body": "<problem + concrete fix>"}}
+  ]
+}}
+Put each real problem as an inline comment on the exact added line it concerns (max 8).
+Only use lines that appear in the diff. Never approve or reject: humans decide. Be concise."""
+
+
+def diff_lines(diff: str) -> dict[str, set[int]]:
+    """New-file line numbers GitHub accepts for inline comments, per path."""
+    valid: dict[str, set[int]] = {}
+    path, line = None, 0
+    for raw in diff.splitlines():
+        if raw.startswith("+++ "):
+            path = raw[6:] if raw.startswith("+++ b/") else None
+            continue
+        if raw.startswith("@@"):
+            m = re.search(r"\+(\d+)", raw)
+            line = int(m.group(1)) if m else 0
+            continue
+        if path is None or raw.startswith(("---", "\\")):
+            continue
+        if raw.startswith("+") or raw.startswith(" "):
+            valid.setdefault(path, set()).add(line)
+            line += 1
+    return valid
+
+
+def parse_review(text: str) -> tuple[str, list[dict]]:
+    t = text.strip()
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
+    try:
+        data = json.loads(t)
+    except json.JSONDecodeError:
+        return text, []
+    comments = [c for c in data.get("comments", []) if isinstance(c, dict)]
+    return str(data.get("summary", "")), comments
+
+
+def split_comments(comments: list[dict], valid: dict[str, set[int]]) -> tuple[list[dict], list[str]]:
+    inline, other = [], []
+    for c in comments:
+        path, line, body = c.get("path"), c.get("line"), str(c.get("body", "")).strip()
+        if not body:
+            continue
+        if isinstance(line, int) and line in valid.get(path, set()):
+            inline.append({"path": path, "line": line, "side": "RIGHT", "body": body})
+        else:
+            other.append(f"- `{path}:{line}`: {body}")
+    return inline, other
 
 
 def call_claude(prompt: str, key: str) -> str:
@@ -94,7 +145,7 @@ def main() -> int:
         print("::notice::No API key: AI review skipped")
         return 0
 
-    meta = json.loads(gh("pr", "view", a.pr, "--json", "title,body,files"))
+    meta = json.loads(gh("pr", "view", a.pr, "--json", "title,body,files,headRefOid"))
     numstat = "\n".join(f"{f['additions']}\t{f['deletions']}\t{f['path']}" for f in meta.get("files", []))
     risk = subprocess.run([sys.executable, str(ROOT / "scripts/risk_score.py")], input=numstat,
                           capture_output=True, text=True).stdout.strip()
@@ -105,15 +156,22 @@ def main() -> int:
         (ROOT / "CLAUDE.md").read_text(encoding="utf-8"),
         meta.get("title", ""), meta.get("body") or "", risk,
     )
-    review = call_claude(prompt, key).strip()
-    comment = f"{HEADER}\n\n{review}\n\n<sub>Model: {MODEL} · checklist: .claude/skills/pr-review</sub>"
+    summary, comments = parse_review(call_claude(prompt, key))
+    inline, other = split_comments(comments, diff_lines(diff))
+    body = f"{HEADER}\n\n{summary.strip()}"
+    if other:
+        body += "\n\n**Other notes**\n" + "\n".join(other)
+    body += f"\n\n<sub>Model: {MODEL} · checklist: .claude/skills/pr-review · {len(inline)} inline comment(s)</sub>"
 
     if a.dry_run:
-        print(comment)
+        print(body)
+        print(json.dumps(inline, indent=2))
         return 0
-    Path("review.md").write_text(comment, encoding="utf-8")
-    gh("pr", "comment", a.pr, "--body-file", "review.md")
-    print(f"Posted AI review on PR #{a.pr}")
+    payload = {"commit_id": meta["headRefOid"], "event": "COMMENT", "body": body, "comments": inline}
+    repo = os.environ["GITHUB_REPOSITORY"]
+    subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/pulls/{a.pr}/reviews", "--input", "-"],
+                   input=json.dumps(payload), text=True, check=True, capture_output=True)
+    print(f"Posted AI review on PR #{a.pr} with {len(inline)} inline comment(s)")
     return 0
 
 
