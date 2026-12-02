@@ -71,7 +71,7 @@ In Claude Code, on a feature branch:
 
 - **AI PR pipeline** green = the code meets the bar (format, analyze, tests, spec, risk).
 - **Merge gate** red = waiting for enough *human* approvals for its risk level. That's the control working.
-- No `ANTHROPIC_API_KEY` / `CLAUDE_CODE_OAUTH_TOKEN` secret? AI steps are skipped with a notice, everything else still runs.
+- No `ANTHROPIC_PR_REVIEW_KEY` / `CLAUDE_CODE_OAUTH_TOKEN` secret? AI steps are skipped with a notice, everything else still runs.
 
 ## Rolling it out
 
@@ -89,7 +89,7 @@ In Claude Code, on a feature branch:
 
 ## Before production
 
-- Set `ANTHROPIC_API_KEY` (API) or `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) as a repo secret; pin action versions.
+- Set `ANTHROPIC_PR_REVIEW_KEY` (API) or `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) as a repo secret; pin action versions.
 - Branch protection: require `quality`, `spec-gate`, `gate` and code-owner review.
 - Add required reviewers to the `production` environment.
 - Replace `@org/...` teams and the release upload step with real ones.
