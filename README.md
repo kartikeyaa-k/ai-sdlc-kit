@@ -40,7 +40,7 @@ specs/_template/{intent,spec,plan}.md  the three artifacts before code
 .githooks/pre-commit                   blocks commits containing keys
 scripts/setup.sh                       one-time laptop setup for a new developer
 .claude/settings.json                  allowed commands, denied files, hooks
-.github/workflows/ai-pr-pipeline.yml   quality · spec-gate · secrets · agent-config · risk
+.github/workflows/ai-pr-pipeline.yml   quality (incl. dependency vulnerability scan) · spec-gate · secrets · agent-config · risk
 .github/workflows/ai-review.yml        Claude reviews every PR: summary + inline comments (never approves)
 .github/workflows/ci-triage.yml        Claude explains failed runs on the PR
 .github/workflows/release.yml          build → named approver → staged rollout
