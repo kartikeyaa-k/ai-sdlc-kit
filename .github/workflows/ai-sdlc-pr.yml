@@ -81,9 +81,10 @@ jobs:
           LEVEL: ${{ steps.score.outputs.level }}
         run: |
           for l in low medium high; do gh label create "risk:$l" --force -R "$GITHUB_REPOSITORY" >/dev/null; done
-          gh pr edit "$PR" -R "$GITHUB_REPOSITORY" \
-            --remove-label risk:low --remove-label risk:medium --remove-label risk:high \
-            --add-label "risk:$LEVEL"
+          for l in low medium high; do
+            [ "$l" = "$LEVEL" ] || gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/risk:$l" >/dev/null 2>&1 || true
+          done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/labels" -f "labels[]=risk:$LEVEL" >/dev/null
 
   ai-review:
     needs: risk
