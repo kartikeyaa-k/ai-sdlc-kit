@@ -1,0 +1,9 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+__pycache__/
+*.pyc
+.idea/
+.DS_Store

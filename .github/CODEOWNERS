@@ -1,0 +1,19 @@
+# Regulated / high-risk code: senior owners must approve
+/lib/features/payments/   @org/mobile-payments-owners
+/lib/features/auth/       @org/mobile-security-owners
+/lib/features/kyc/        @org/mobile-security-owners
+/lib/core/security/       @org/mobile-security-owners
+
+# Platform layers
+/lib/core/                @org/mobile-platform
+/android/                 @org/mobile-platform
+/ios/                     @org/mobile-platform
+/pubspec.yaml             @org/mobile-platform
+
+# Specs: product + tech leads approve intent and spec
+/specs/                   @org/mobile-product-leads @org/mobile-tech-leads
+
+# The rules themselves: changes to how AI and review work
+/CLAUDE.md                @org/mobile-staff-engineers
+/.claude/                 @org/mobile-staff-engineers
+/.github/                 @org/mobile-staff-engineers

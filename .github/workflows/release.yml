@@ -1,0 +1,39 @@
+name: Release
+
+# Agents may act up to the production gate and cannot pass it.
+# The "production" environment must have required reviewers set in
+# Settings → Environments, so every release has a named human approver.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter pub get
+      - run: flutter test
+      - run: flutter build appbundle --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-release
+          path: build/app/outputs/bundle/release/app-release.aab
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production   # ← human approval happens here
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: app-release }
+      - name: Staged rollout
+        run: |
+          echo "Approved by: ${{ github.actor }} for ${{ github.ref_name }}"
+          echo "Upload to Play internal track, then 5% → 20% → 100% (fastlane supply)."
+          echo "Replace this step with your store upload. Rollback steps: docs/rollback.md"

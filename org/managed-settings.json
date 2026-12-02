@@ -1,0 +1,16 @@
+{
+  "_comment": "Org layer. Pushed from the admin console (server-managed settings) or deployed by MDM. Developers cannot override it.",
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/*.jks)",
+      "Read(**/*.keystore)",
+      "Bash(curl:*)",
+      "Bash(git push --force:*)"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "env": {
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1"
+  }
+}
