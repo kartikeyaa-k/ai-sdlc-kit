@@ -15,7 +15,8 @@ Every developer's Claude reads this file. Change it via PR only (risk: medium).
 - When unsure about a business rule, ask. Never guess money, limits or compliance logic
 
 ## Never
-- Edit `lib/core/security/**`, `lib/features/payments/**`, CI or CODEOWNERS (a hook blocks this; propose the change instead)
+- Edit `lib/core/security/**`, `lib/features/{payments,auth,kyc}/**`, CI or CODEOWNERS (a hook blocks this; propose the change instead)
+- Put API keys, tokens or private keys in chat, code or commands (hooks block this; use CI secrets / a vault)
 - Log or print PII, tokens, account numbers or card data
 - Add a dependency without saying why in the PR description
 - Disable a lint, test or check to make CI pass
