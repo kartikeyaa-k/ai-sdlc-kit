@@ -25,6 +25,7 @@ jobs:
         if: steps.key.outputs.ok == 'true'
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_PR_REVIEW_KEY }}
+          show_full_output: true
           claude_args: >-
             --model claude-sonnet-5-5
             --allowedTools "Read,Grep,Glob,Bash(gh issue create:*)"
