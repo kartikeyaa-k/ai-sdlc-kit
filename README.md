@@ -33,7 +33,8 @@ specs/_template/{intent,spec,plan}.md  the three artifacts before code
 .claude/hooks/block_secrets.py         blocks keys pasted into chat or written by the agent
 .githooks/pre-commit                   blocks commits containing keys
 .claude/settings.json                  allowed commands, denied files, hooks
-.github/workflows/ai-pr-pipeline.yml   quality · spec-gate · secrets · agent-config · risk · ai-review
+.github/workflows/ai-pr-pipeline.yml   quality · spec-gate · secrets · agent-config · risk
+.github/workflows/ai-review.yml        Claude reviews every PR, posts one advisory comment
 .github/workflows/ci-triage.yml        Claude explains failed runs on the PR
 .github/workflows/release.yml          build → named approver → staged rollout
 .github/workflows/weekly-scan.yml      codebase scan → one issue of draft intents (manual; add a cron for weekly)
@@ -42,6 +43,7 @@ scripts/risk_score.py                  touched paths → low / medium / high
 scripts/check_spec_link.py             spec gate used by CI
 scripts/incident_to_intent.py          ops loop: alert JSON → draft intent
 scripts/ai_metrics.py                  share of AI-assisted commits (audit trail)
+scripts/ai_review.py                   the PR reviewer: diff + checklist + rules → one Claude API call → comment
 scripts/secrets_scan.py                one secret scanner used by the hooks, pre-commit and CI
 org/managed-settings.json              org-wide policy pushed from the admin console
 docs/rollback.md                       the rollback runbook
@@ -74,7 +76,8 @@ In Claude Code, on a feature branch:
 
 - **AI PR pipeline** green = the code meets the bar (format, analyze, tests, spec, risk).
 - **Review required** (GitHub ruleset) = waiting for a human approval; code owners must approve payments, auth, KYC and security paths.
-- AI steps (review, triage, scan) run when the secret `ANTHROPIC_PR_REVIEW_KEY` is set (repo variable `AI_REVIEW=off` switches them off); without it they're skipped with a notice and everything else still runs.
+- **AI review** runs on every PR when the secret `ANTHROPIC_PR_REVIEW_KEY` is set; without it, it's skipped with a notice.
+- CI triage and the codebase scan run Claude Code agents; turn them on with the repo variable `AI_AGENTS=on`.
 
 ## Secrets never leave the laptop
 

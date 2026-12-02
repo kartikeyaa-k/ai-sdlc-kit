@@ -2,6 +2,7 @@ name: CI triage
 
 # When the PR pipeline fails, Claude reads the logs and comments the likely cause.
 # It suggests only: no pushes, no reruns, no workflow edits.
+# Runs Claude Code (needs purchased API credits): enable with repo variable AI_AGENTS=on.
 on:
   workflow_run:
     workflows: ["AI PR pipeline"]
@@ -15,7 +16,7 @@ permissions:
 
 jobs:
   triage:
-    if: vars.AI_REVIEW != 'off' && github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.pull_requests[0]
+    if: vars.AI_AGENTS == 'on' && github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.pull_requests[0]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

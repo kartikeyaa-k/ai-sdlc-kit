@@ -17,14 +17,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - id: key
-        env: { KEY: "${{ secrets.ANTHROPIC_PR_REVIEW_KEY }}", AI: "${{ vars.AI_REVIEW }}" }
+        env: { KEY: "${{ secrets.ANTHROPIC_PR_REVIEW_KEY }}", AI: "${{ vars.AI_AGENTS }}" }
         run: |
-          if [ "$AI" != "off" ] && [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
-          else echo "::notice::AI step skipped: needs secret ANTHROPIC_PR_REVIEW_KEY (repo variable AI_REVIEW=off disables it)"; fi
+          if [ "$AI" = "on" ] && [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Scan runs Claude Code: set repo variable AI_AGENTS=on (needs purchased API credits)"; fi
       - uses: anthropics/claude-code-action@v1
         if: steps.key.outputs.ok == 'true'
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_PR_REVIEW_KEY }}
+          show_full_output: true
           claude_args: >-
             --model claude-sonnet-5-5
             --allowedTools "Read,Grep,Glob,Bash(gh issue create:*)"
