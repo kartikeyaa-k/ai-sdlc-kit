@@ -1,16 +1,16 @@
 # AI SDLC Kit: agent speed with bank-grade control
 
-![AI SDLC overview](docs/overview.svg)
-
 A working setup for a mobile team of ~100 Flutter developers using Claude Code across the **whole lifecycle**, from requirement to production and back, without lowering the bar a regulated bank needs.
 
-**The problem.** AI made writing code cheap. The bottleneck moved to what surrounds it: unclear requirements going in, and review, release and audit coming out. Dropping a coding agent into an old process creates more code and less control.
-
-**The idea.** Agents do the work at every stage. Humans set intent and own each gate. Every stage leaves a file in git, so the trail is complete.
+![AI SDLC overview](docs/overview.svg)
 
 ![How a developer works with this kit](docs/developer-flow.svg)
 
 ![The loop](docs/loop.svg)
+
+**The problem.** AI made writing code cheap. The bottleneck moved to what surrounds it: unclear requirements going in, and review, release and audit coming out. Dropping a coding agent into an old process creates more code and less control.
+
+**The idea.** Agents do the work at every stage. Humans set intent and own each gate. Every stage leaves a file in git, so the trail is complete.
 
 ## The lifecycle, stage by stage
 
