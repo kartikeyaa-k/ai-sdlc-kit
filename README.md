@@ -16,6 +16,16 @@ A working setup for a mobile team of ~100 Flutter developers using Claude Code a
 
 **The idea.** Agents do the work at every stage. Humans set intent and own each gate. Every stage leaves a file in git, so the trail is complete.
 
+## Built on proven ideas
+
+| Source | Idea | In this kit |
+|---|---|---|
+| [AWS AI-Driven Development Lifecycle](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/) | Start from intent; AI plans and builds, humans decide | `/ai-sdlc:intent` → human approval at each stage |
+| [GitHub Spec Kit](https://github.github.com/spec-kit/) | Spec-driven development: define what to build before building it | spec → plan before any code |
+| [Anthropic: Claude Code best practices](https://code.claude.com/docs/en/best-practices) | Explore, plan, then code | plan gate blocks code without an approved plan |
+
+On top of these, the kit adds what a regulated bank needs: locked regulated paths, credential and customer-data blocking, risk-scored review and an AI-vs-human quality report.
+
 ## The lifecycle, stage by stage
 
 | Stage | AI does | Artifact | Control |
