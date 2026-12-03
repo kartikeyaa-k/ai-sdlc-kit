@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 540" width="1400" height="540" font-family="Inter, -apple-system, Helvetica Neue, Arial, sans-serif">
 <rect width="1400" height="540" fill="#fff"/>
-<text x="40" y="72" font-size="38" fill="#000">THE AGENT PROPOSES. A LEADER APPROVES.</text>
+<text x="40" y="72" font-size="34" fill="#000">THE AGENT TURNS THE TICKET INTO A PLAN. THE LEADER SIGNS IT OFF.</text>
 <text x="40" y="108" font-size="18" fill="#6a6d78">Only after a leader approves the plan can the developer change the code. Requirements are crystal clear, and the team stays in sync.</text>
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5700ff"/></marker></defs>
 <rect x="40" y="160" width="400" height="340" rx="18" fill="#f7f7f8"/>
 <circle cx="84" cy="208" r="20" fill="#5700ff"/><text x="84" y="215" font-size="19" font-weight="600" text-anchor="middle" fill="#fff">1</text>
 <text x="118" y="216" font-size="15" font-weight="600" letter-spacing="1.4" fill="#3d0099">AGENT DRAFTS</text>
-<text x="64" y="268" font-size="22" fill="#000">The plan for the task</text>
+<text x="64" y="268" font-size="22" fill="#000">A plan for the Jira ticket</text>
 <rect x="64" y="310" width="352" height="120" rx="10" fill="#1e1e1e"/>
-<text x="86" y="360" font-size="20" font-family="SF Mono, Menlo, Consolas, monospace" fill="#d4d4d4"># Plan: Transfer button</text>
+<text x="86" y="360" font-size="20" font-family="SF Mono, Menlo, Consolas, monospace" fill="#d4d4d4"># MOB-123: Transfer button</text>
 <text x="86" y="400" font-size="20" font-family="SF Mono, Menlo, Consolas, monospace" fill="#9a9aa3">Status: draft</text>
 <line x1="448" y1="330.0" x2="490" y2="330.0" stroke="#5700ff" stroke-width="3" marker-end="url(#a)"/>
 <rect x="500" y="160" width="400" height="340" rx="18" fill="#e6ddff"/>
