@@ -17,18 +17,6 @@ Claude Code across the **whole lifecycle** for ~100 mobile engineers: AI does th
 
 **[Step-by-step walkthrough with screenshots →](docs/walkthrough.md)**
 
-## Install it
-
-| Who | How |
-|---|---|
-| One developer | `/plugin marketplace add kartikeyaa-k/ai-sdlc-kit` → `/plugin install ai-sdlc@ai-sdlc-kit` |
-| One repo (whole team) | commit `.claude/settings.json` with `extraKnownMarketplaces` + `enabledPlugins` (see this repo's) |
-| Whole company (100+ engineers) | same two keys in admin-console managed settings → every laptop gets it, can't be turned off |
-| CI in any repo | `uses: kartikeyaa-k/ai-sdlc-kit/.github/workflows/ai-sdlc-pr.yml@v1` + `secrets: inherit` |
-
-Each app repo only keeps what is its own: `CLAUDE.md`, `CODEOWNERS`, `.ai-sdlc.json` (its locked and plan-gated paths, risk rules), `specs/`.
-Change the rules once → bump the version → every repo and laptop picks it up.
-
 ## See it in action
 
 A developer asks for a Transfer button. The agent writes no code. It drafts the intent, flags money movement and personal data, respects the locked payments folder, and stops:
@@ -43,7 +31,36 @@ A developer asks for a Transfer button. The agent writes no code. It drafts the 
 
 ![What a leader sees](docs/leader-dashboard.svg)
 
-## How it works
+## Get started
+
+**1. Try it (5 minutes)**
+```bash
+git clone https://github.com/kartikeyaa-k/ai-sdlc-kit && cd ai-sdlc-kit
+./scripts/setup.sh && git checkout -b feature/try
+claude        # trust the folder → /plugin → Install ai-sdlc
+```
+Then ask: *"add a Transfer button on the home screen"*. Watch the gate stop it ([walkthrough](docs/walkthrough.md)).
+
+**2. Add it to your app repo**
+- Install the plugin (table below)
+- Add your own `CLAUDE.md` (team rules), `CODEOWNERS` and `.ai-sdlc.json` (which folders are locked or need a plan)
+- Call the shared CI in ~5 lines
+
+**3. Roll it out to every engineer**
+- Put the plugin in admin managed settings: every laptop gets it, nobody can switch it off
+- Pilot with one team, then expand (see [Rolling it out](#rolling-it-out))
+
+| Who | How |
+|---|---|
+| One developer | `/plugin marketplace add kartikeyaa-k/ai-sdlc-kit` → `/plugin install ai-sdlc@ai-sdlc-kit` |
+| One repo (whole team) | commit `.claude/settings.json` with `extraKnownMarketplaces` + `enabledPlugins` (see this repo's) |
+| Whole company (100+ engineers) | same two keys in admin-console managed settings → every laptop gets it, can't be turned off |
+| CI in any repo | `uses: kartikeyaa-k/ai-sdlc-kit/.github/workflows/ai-sdlc-pr.yml@v1` + `secrets: inherit` |
+
+Each app repo only keeps what is its own: `CLAUDE.md`, `CODEOWNERS`, `.ai-sdlc.json` (its locked and plan-gated paths, risk rules), `specs/`.
+Change the rules once → bump the version → every repo and laptop picks it up.
+
+*Licence: free to try and evaluate. For use in real projects, contact the author.*
 
 ![How a developer works with this kit](docs/developer-flow.svg)
 
