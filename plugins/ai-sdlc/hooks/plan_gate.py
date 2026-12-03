@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Claude Code PreToolUse hook: no app code before an approved plan.
 
-Edits under lib/ are allowed only when specs/*/plan.md has
+Edits under lib/ (through Edit/Write or a shell command) are allowed only when specs/*/plan.md has
 `Branch: <current branch>` and `Status: approved`.
 Specs, tests and docs can always be edited, so the agent can still help
 write the intent, spec, plan and failing tests.
@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import kit_config  # noqa: E402
 from sdlc import approved_plan_for_branch  # noqa: E402
+from bash_writes import tool_paths  # noqa: E402
 
 
 
@@ -38,11 +39,9 @@ def main() -> int:
     except json.JSONDecodeError:
         return 0
     cwd = event.get("cwd") or os.getcwd()
-    path = (event.get("tool_input") or {}).get("file_path", "")
-    root = cwd.rstrip("/") + "/"
-    if path.startswith(root):
-        path = path[len(root):]
-    if not path.startswith(tuple(kit_config.load(cwd)["plan_gated_paths"])):
+    gated = tuple(kit_config.load(cwd)["plan_gated_paths"])
+    hits = [p for p in tool_paths(event) if p.startswith(gated)]
+    if not hits:
         return 0
     branch = current_branch(cwd)
     if branch is None:
@@ -50,8 +49,8 @@ def main() -> int:
     if approved_plan_for_branch(Path(cwd), branch):
         return 0
     print(
-        f"Blocked: no approved plan for branch '{branch}'. "
-        "Run /intent → /spec → /plan, then a human sets 'Status: approved' in plan.md. "
+        f"Blocked: no approved plan for branch '{branch}' (would change {hits[0]}). "
+        "Run /ai-sdlc:intent → /ai-sdlc:spec → /ai-sdlc:plan, then a human sets 'Status: approved' in plan.md. "
         "You can still edit specs/ and test/.",
         file=sys.stderr,
     )
