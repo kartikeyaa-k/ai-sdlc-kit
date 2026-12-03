@@ -1,6 +1,6 @@
 {
   "name": "ai-sdlc",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "AI SDLC guardrails for regulated mobile teams: intent \u2192 spec \u2192 plan gate, locked regulated paths, credential and customer-data blocking, risk-scored review.",
   "author": {
     "name": "Kartikeya",

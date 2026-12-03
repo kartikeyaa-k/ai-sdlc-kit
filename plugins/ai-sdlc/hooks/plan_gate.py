@@ -9,6 +9,7 @@ write the intent, spec, plan and failing tests.
 Escape hatch for spikes: export SDLC_PLAN_GATE=off
 """
 import json
+import re
 import os
 import subprocess
 import sys
@@ -31,12 +32,38 @@ def current_branch(cwd: str) -> str | None:
     return b if out.returncode == 0 and b and b != "HEAD" else None
 
 
+APPROVE_RE = re.compile(r"^\s*Status:\s*approved\b", re.M | re.I)
+
+
+def agent_self_approves(event: dict) -> bool:
+    """True if the agent tries to mark an intent/spec/plan as approved.
+
+    Approval is a human decision: a person edits the file, the agent never does.
+    """
+    ti = event.get("tool_input") or {}
+    if event.get("tool_name") == "Bash":
+        cmd = ti.get("command", "")
+        return "specs" in cmd and bool(re.search(r"Status:\s*approved", cmd, re.I))
+    if "specs/" not in (ti.get("file_path") or "").replace("\\", "/"):
+        return False
+    texts = [ti.get("content", ""), ti.get("new_string", "")]
+    texts += [e.get("new_string", "") for e in ti.get("edits") or []]
+    return any(APPROVE_RE.search(t or "") for t in texts)
+
+
 def main() -> int:
-    if os.environ.get("SDLC_PLAN_GATE", "").lower() == "off":
-        return 0
     try:
         event = json.load(sys.stdin)
     except json.JSONDecodeError:
+        return 0
+    if agent_self_approves(event):
+        print(
+            "Blocked: only a human can approve. Ask the product owner (intent, spec) "
+            "or tech lead (plan) to set 'Status: approved' themselves.",
+            file=sys.stderr,
+        )
+        return 2
+    if os.environ.get("SDLC_PLAN_GATE", "").lower() == "off":
         return 0
     cwd = event.get("cwd") or os.getcwd()
     gated = tuple(kit_config.load(cwd)["plan_gated_paths"])

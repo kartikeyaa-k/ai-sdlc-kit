@@ -182,3 +182,31 @@ class BashWriteGateTest(unittest.TestCase):
         protect = ROOT / "plugins" / "ai-sdlc" / "hooks" / "protect_paths.py"
         self.assertEqual(self.bash(protect, "sed -i '' 's/1/2/' lib/features/kyc/id_check.dart"), 2)
         self.assertEqual(self.bash(protect, "cat lib/features/kyc/id_check.dart"), 0)
+
+
+class SelfApprovalTest(unittest.TestCase):
+    """The agent can draft specs but never approve them."""
+
+    def run_hook(self, event):
+        return subprocess.run([sys.executable, str(PLAN_GATE)], input=json.dumps(event),
+                              capture_output=True, text=True).returncode
+
+    def test_edit_to_approved_blocked(self):
+        ev = {"cwd": str(ROOT), "tool_name": "Edit", "tool_input": {
+            "file_path": f"{ROOT}/specs/x/plan.md", "old_string": "Status: draft", "new_string": "Status: approved"}}
+        self.assertEqual(self.run_hook(ev), 2)
+
+    def test_write_approved_plan_blocked(self):
+        ev = {"cwd": str(ROOT), "tool_name": "Write", "tool_input": {
+            "file_path": "specs/x/plan.md", "content": "# Plan\nStatus: approved\nBranch: x\n"}}
+        self.assertEqual(self.run_hook(ev), 2)
+
+    def test_bash_sed_approval_blocked(self):
+        ev = {"cwd": str(ROOT), "tool_name": "Bash", "tool_input": {
+            "command": "sed -i '' 's/Status: draft/Status: approved/' specs/x/plan.md"}}
+        self.assertEqual(self.run_hook(ev), 2)
+
+    def test_drafting_allowed(self):
+        ev = {"cwd": str(ROOT), "tool_name": "Write", "tool_input": {
+            "file_path": "specs/x/intent.md", "content": "# Intent\nStatus: draft   <!-- draft | approved -->\n"}}
+        self.assertEqual(self.run_hook(ev), 0)

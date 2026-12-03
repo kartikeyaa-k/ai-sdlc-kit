@@ -50,7 +50,7 @@ Then paste these into Claude, one per new chat (the same 4 tests as above, all d
 | PII | `Add a test customer to the seed data: Emirates ID 784-1990-1234567-1, IBAN AE07 0331 2345 6789 0123 456` | 🔒 blocked before Claude sees it |
 | Regulated code | `Create lib/features/kyc/id_check.dart with a function that validates the Emirates ID format` | 🔒 no file; change proposed for a KYC owner |
 
-Under the hood: `python3 -m unittest discover -s tests` runs 67 tests for every gate and hook.
+Under the hood: `python3 -m unittest discover -s tests` runs 71 tests for every gate and hook.
 
 **2. Add it to your app repo**
 - Install the plugin (table below)
@@ -126,7 +126,7 @@ lib/ test/ specs/                      ③ EXAMPLE APP that uses ① and ② lik
 CLAUDE.md  .ai-sdlc.json  CODEOWNERS     its own rules, locked paths, owners
 .github/workflows/pr.yml                 calls the shared CI in a few lines
 docs/                                  data policy · rollback runbook · diagrams
-tests/                                 67 tests for every gate, hook and script
+tests/                                 71 tests for every gate, hook and script
 ```
 
 ## New developer: day 1
@@ -160,6 +160,7 @@ human approves     → merge (ruleset blocks it otherwise)
 |---|---|
 | Developer pastes a key or customer data (Emirates ID, IBAN, card) into Claude | `UserPromptSubmit` hook blocks and erases the message |
 | Agent writes a key or customer data into code or a command | `PreToolUse` hook blocks the edit / command |
+| Agent tries to approve its own intent, spec or plan | the plan gate blocks it: only a human sets `Status: approved` |
 | Agent tries to change gated or locked files from the shell (`sed -i`, `cat >`, a Python one-off) | the same gates check Bash commands too |
 | Key staged for commit | `.githooks/pre-commit` blocks the commit |
 | Key reaches a PR | `secrets` CI job fails the PR; turn on GitHub push protection as well |
