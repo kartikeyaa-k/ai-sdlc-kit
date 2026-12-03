@@ -140,3 +140,18 @@ class GenericSkKeyTest(unittest.TestCase):
     def test_plain_words_not_flagged(self):
         from secrets_scan import find_secrets
         self.assertFalse(find_secrets("see the sk-learn-pipeline docs"))
+
+
+class AllowTestValuesTest(unittest.TestCase):
+    def test_allowlisted_value_skipped_only_when_exact(self):
+        from secrets_scan import find_secrets
+        fake = "784-1990-" + "1234567-1"
+        other = "784-1985-" + "7654321-2"
+        self.assertFalse(find_secrets(f"id {fake}", frozenset({fake})))
+        self.assertTrue(find_secrets(f"id {other}", frozenset({fake})))
+
+    def test_chat_hook_ignores_allowlist(self):
+        fake = "784-1990-" + "1234567-1"
+        event = {"hook_event_name": "UserPromptSubmit", "prompt": f"customer {fake}", "cwd": str(ROOT)}
+        p = subprocess.run([sys.executable, str(HOOK)], input=json.dumps(event), capture_output=True, text=True)
+        self.assertEqual(p.returncode, 2)

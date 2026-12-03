@@ -15,6 +15,10 @@ import argparse
 import re
 import subprocess
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kit_config  # noqa: E402
 
 PATTERNS: list[tuple[str, re.Pattern]] = [
     ("Anthropic API key", re.compile(r"sk-ant-[A-Za-z0-9_\-]{20,}")),
@@ -61,12 +65,14 @@ def mask(s: str) -> str:
     return s[:8] + "…" if len(s) > 8 else "…"
 
 
-def find_secrets(text: str) -> list[tuple[str, str]]:
+def find_secrets(text: str, allow: frozenset[str] = frozenset()) -> list[tuple[str, str]]:
+    """Hits as (kind, masked preview). `allow` = exact known-fake test values to skip."""
     hits = []
     for name, rx in PATTERNS + PII_PATTERNS:
         for m in rx.finditer(text or ""):
-            hits.append((name, mask(m.group(0))))
-    hits += [("Payment card number", mask(c)) for c in card_numbers(text)]
+            if m.group(0) not in allow:
+                hits.append((name, mask(m.group(0))))
+    hits += [("Payment card number", mask(c)) for c in card_numbers(text) if c not in allow]
     return hits
 
 
@@ -88,7 +94,10 @@ def main() -> int:
         cmd = ["git", "diff", "--cached", "-U0"] if a.staged else ["git", "diff", "-U0", a.diff]
         text = added_lines(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout)
 
-    hits = find_secrets(text)
+    # Files in git may contain documented fake test values, listed exactly in
+    # .ai-sdlc.json (owned by code owners). Chat and agent edits get no allowlist.
+    allow = frozenset() if a.stdin else frozenset(kit_config.load().get("allow_test_values", []))
+    hits = find_secrets(text, allow)
     if hits:
         print("Secret scan: BLOCKED")
         for name, preview in hits:

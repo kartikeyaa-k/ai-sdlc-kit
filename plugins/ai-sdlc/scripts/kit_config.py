@@ -18,6 +18,9 @@ DEFAULTS = {
     ],
     # App code that needs an approved plan before the agent may edit it.
     "plan_gated_paths": ["lib/"],
+    # Exact fake values that may appear in committed files (docs, demos).
+    # Only the commit / CI scan honours this; chat and agent edits never do.
+    "allow_test_values": [],
     # Path prefix (or glob) -> risk points, used by the risk score.
     "risk_rules": [
         ["lib/features/payments/**", 50, "touches payments"],
