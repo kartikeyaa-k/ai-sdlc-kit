@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 540" width="1400" height="540" font-family="Inter, -apple-system, Helvetica Neue, Arial, sans-serif">
 <rect width="1400" height="540" fill="#fff"/>
 <text x="40" y="72" font-size="38" fill="#000">THE AGENT PROPOSES. A LEADER APPROVES.</text>
-<text x="40" y="108" font-size="18" fill="#6a6d78">Only after a leader approves the plan can the developer change the code. The whole team stays in sync.</text>
+<text x="40" y="108" font-size="18" fill="#6a6d78">Only after a leader approves the plan can the developer change the code. Requirements are crystal clear, and the team stays in sync.</text>
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5700ff"/></marker></defs>
 <rect x="40" y="160" width="400" height="340" rx="18" fill="#f7f7f8"/>
 <circle cx="84" cy="208" r="20" fill="#5700ff"/><text x="84" y="215" font-size="19" font-weight="600" text-anchor="middle" fill="#fff">1</text>
