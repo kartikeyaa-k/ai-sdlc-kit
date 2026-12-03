@@ -24,6 +24,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("Google API key", re.compile(r"\bAIza[0-9A-Za-z_\-]{35}\b")),
     ("Slack token", re.compile(r"\bxox[abprs]-[A-Za-z0-9\-]{10,}")),
     ("Stripe live key", re.compile(r"\b[sr]k_live_[A-Za-z0-9]{20,}")),
+    ("API key (sk-…)", re.compile(r"\bsk-(?!ant-)[A-Za-z0-9]+-[A-Za-z0-9_\-]{20,}")),
     ("Private key", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY")),
 ]
 

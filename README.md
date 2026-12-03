@@ -75,7 +75,7 @@ lib/ test/ specs/                      ③ EXAMPLE APP that uses ① and ② lik
 CLAUDE.md  .ai-sdlc.json  CODEOWNERS     its own rules, locked paths, owners
 .github/workflows/pr.yml                 calls the shared CI in a few lines
 docs/                                  data policy · rollback runbook · diagrams
-tests/                                 63 tests for every gate, hook and script
+tests/                                 65 tests for every gate, hook and script
 ```
 
 ## Install it
@@ -147,7 +147,7 @@ Claude:  🔒 Blocked: 'lib/features/kyc/id_check.dart' is protected
 
 **Under the hood**
 ```bash
-python3 -m unittest discover -s tests -v          # 63 tests: every gate, hook and script
+python3 -m unittest discover -s tests -v          # 65 tests: every gate, hook and script
 printf '12\t3\tlib/features/payments/transfer.dart\n' | python3 plugins/ai-sdlc/scripts/risk_score.py   # risk: high
 ```
 

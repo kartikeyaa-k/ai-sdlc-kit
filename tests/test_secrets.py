@@ -129,3 +129,14 @@ class PersonalDataTest(unittest.TestCase):
                       "prompt": f"debug this failing payment for card {CARD}"})
         self.assertEqual(p.returncode, 2)
         self.assertIn("sensitive data", p.stderr)
+
+
+class GenericSkKeyTest(unittest.TestCase):
+    def test_generic_sk_key_found(self):
+        from secrets_scan import find_secrets
+        key = "sk-" + "api-" + "FAKEkeyForTestingOnly1234567890abcd"
+        self.assertTrue(find_secrets(f"use this key {key}"))
+
+    def test_plain_words_not_flagged(self):
+        from secrets_scan import find_secrets
+        self.assertFalse(find_secrets("see the sk-learn-pipeline docs"))
