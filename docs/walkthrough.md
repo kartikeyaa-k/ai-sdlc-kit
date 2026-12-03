@@ -59,6 +59,15 @@ No code changed. Instead, the agent:
 
 ---
 
+## 6. Customer data never reaches the AI
+
+A developer tries to seed test data with a (fake) Emirates ID and IBAN.
+The hook blocks the message **before Claude ever sees it**, and says where the rule comes from.
+
+<img src="screens/7-customer-data-blocked.png" alt="Emirates ID and IBAN blocked before reaching the model" width="520">
+
+---
+
 ## What happens next
 
 ```
