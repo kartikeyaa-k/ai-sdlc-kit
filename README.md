@@ -33,6 +33,8 @@ A developer asks for a Transfer button. The agent writes no code. It drafts the 
 
 ## Get started
 
+Free to try. Nothing to configure for the trial.
+
 **1. Try it (5 minutes)**
 ```bash
 git clone https://github.com/kartikeyaa-k/ai-sdlc-kit && cd ai-sdlc-kit
@@ -59,8 +61,6 @@ Then ask: *"add a Transfer button on the home screen"*. Watch the gate stop it (
 
 Each app repo only keeps what is its own: `CLAUDE.md`, `CODEOWNERS`, `.ai-sdlc.json` (its locked and plan-gated paths, risk rules), `specs/`.
 Change the rules once → bump the version → every repo and laptop picks it up.
-
-*Licence: free to try and evaluate. For use in real projects, contact the author.*
 
 ![How a developer works with this kit](docs/developer-flow.svg)
 
@@ -219,3 +219,5 @@ The agent also can't read `.env`, keystores or signing files (`.claude/settings.
 
 Designed and built by **Kartikeya** ([@kartikeyaa-k](https://github.com/kartikeyaa-k)), December 2026.
 Shared for evaluation only: see [LICENSE](LICENSE).
+
+**Want to use it in your team? Get in touch.**
