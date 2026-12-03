@@ -59,12 +59,12 @@ No code changed. Instead, the agent:
 
 ---
 
-## 6. Customer data never reaches the AI
+## 6. Keys and customer data never reach the AI
 
-A developer tries to seed test data with a (fake) Emirates ID and IBAN.
-The hook blocks the message **before Claude ever sees it**, and says where the rule comes from.
+A developer in a hurry pastes an API key. Another seeds test data with an Emirates ID and IBAN (both fake).
+The hook blocks each message **before Claude ever sees it**, and says which plugin the rule comes from.
 
-<img src="screens/7-customer-data-blocked.png" alt="Emirates ID and IBAN blocked before reaching the model" width="520">
+<img src="screens/6-api-key-blocked.png" alt="API key blocked before reaching the model" width="420"> <img src="screens/7-customer-data-blocked.png" alt="Emirates ID and IBAN blocked before reaching the model" width="420">
 
 ---
 
