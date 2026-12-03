@@ -6,6 +6,16 @@ A working setup for a mobile team of ~100 Flutter developers using Claude Code a
 
 ![What a leader sees](docs/leader-dashboard.svg)
 
+## See it in action
+
+A developer asks for a Transfer button. The agent writes no code. It drafts the intent, flags money movement and personal data, respects the locked payments folder, and stops:
+
+> **"I need the product owner to answer these before the intent can be approved."**
+
+<img src="docs/screens/agent-stops-for-product-owner.png" alt="The agent drafts the intent and stops for the product owner" width="520">
+
+*Real session, unedited. Claude Code in VS Code with the ai-sdlc plugin, 3 Dec 2026.*
+
 ![AI SDLC overview](docs/overview.svg)
 
 ![How a developer works with this kit](docs/developer-flow.svg)
