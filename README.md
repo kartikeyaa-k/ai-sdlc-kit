@@ -1,10 +1,33 @@
 # AI SDLC Kit: agent speed with bank-grade control
 
-A working setup for a mobile team of ~100 Flutter developers using Claude Code across the **whole lifecycle**, from requirement to production and back, without lowering the bar a regulated bank needs.
+Claude Code across the **whole lifecycle** for ~100 mobile engineers: AI does the work, humans own every gate, and the controls a regulated bank needs are built in.
 
-![Six outcomes for an AI-driven SDLC](docs/six-outcomes.svg)
+![AI SDLC overview](docs/overview.svg)
 
-![What a leader sees](docs/leader-dashboard.svg)
+## Proof: 4 real tests, 4 blocks
+
+| # | Test | Result |
+|---|---|---|
+| 1 | Ask for a feature with no approved plan | **No code.** Agent drafts the intent and asks the product owner |
+| 2 | Paste an API key | **Secrets never exposed.** Blocked before the AI sees it |
+| 3 | Paste an Emirates ID and IBAN | **PII never reaches the AI.** Blocked in chat, code, commits and PRs |
+| 4 | Ask to edit the KYC folder | **Regulated code stays with its owners.** Agent proposes, owner applies |
+
+![4 real tests, 4 blocks](docs/four-real-tests.png)
+
+**[Step-by-step walkthrough with screenshots →](docs/walkthrough.md)**
+
+## Install it
+
+| Who | How |
+|---|---|
+| One developer | `/plugin marketplace add kartikeyaa-k/ai-sdlc-kit` → `/plugin install ai-sdlc@ai-sdlc-kit` |
+| One repo (whole team) | commit `.claude/settings.json` with `extraKnownMarketplaces` + `enabledPlugins` (see this repo's) |
+| Whole company (100+ engineers) | same two keys in admin-console managed settings → every laptop gets it, can't be turned off |
+| CI in any repo | `uses: kartikeyaa-k/ai-sdlc-kit/.github/workflows/ai-sdlc-pr.yml@v1` + `secrets: inherit` |
+
+Each app repo only keeps what is its own: `CLAUDE.md`, `CODEOWNERS`, `.ai-sdlc.json` (its locked and plan-gated paths, risk rules), `specs/`.
+Change the rules once → bump the version → every repo and laptop picks it up.
 
 ## See it in action
 
@@ -14,15 +37,17 @@ A developer asks for a Transfer button. The agent writes no code. It drafts the 
 
 <img src="docs/screens/agent-stops-for-product-owner.png" alt="The agent drafts the intent and stops for the product owner" width="520">
 
-*Real session, unedited. Claude Code in VS Code with the ai-sdlc plugin, 3 Dec 2026.*
+## What it delivers
 
-**[Full walkthrough: clone → install → ask → blocked → handed to a human → keys and customer data blocked → KYC code locked (7 steps, real screenshots)](docs/walkthrough.md)**
+![Six outcomes for an AI-driven SDLC](docs/six-outcomes.svg)
 
-![AI SDLC overview](docs/overview.svg)
+![What a leader sees](docs/leader-dashboard.svg)
+
+## How it works
 
 ![How a developer works with this kit](docs/developer-flow.svg)
 
-![The loop](docs/loop.svg)
+<img src="docs/loop.svg" alt="The loop" width="520">
 
 **The problem.** AI made writing code cheap. The bottleneck moved to what surrounds it: unclear requirements going in, and review, release and audit coming out. Dropping a coding agent into an old process creates more code and less control.
 
@@ -77,18 +102,6 @@ CLAUDE.md  .ai-sdlc.json  CODEOWNERS     its own rules, locked paths, owners
 docs/                                  data policy · rollback runbook · diagrams
 tests/                                 65 tests for every gate, hook and script
 ```
-
-## Install it
-
-| Who | How |
-|---|---|
-| One developer | `/plugin marketplace add kartikeyaa-k/ai-sdlc-kit` → `/plugin install ai-sdlc@ai-sdlc-kit` |
-| One repo (whole team) | commit `.claude/settings.json` with `extraKnownMarketplaces` + `enabledPlugins` (see this repo's) |
-| Whole company (100+ engineers) | same two keys in admin-console managed settings → every laptop gets it, can't be turned off |
-| CI in any repo | `uses: kartikeyaa-k/ai-sdlc-kit/.github/workflows/ai-sdlc-pr.yml@v1` + `secrets: inherit` |
-
-Each app repo only keeps what is its own: `CLAUDE.md`, `CODEOWNERS`, `.ai-sdlc.json` (its locked and plan-gated paths, risk rules), `specs/`.
-Change the rules once → bump the version → every repo and laptop picks it up.
 
 ## New developer: day 1
 
