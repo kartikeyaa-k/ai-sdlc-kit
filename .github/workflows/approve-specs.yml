@@ -1,0 +1,35 @@
+name: Approve specs from PR review
+
+# A product owner / tech lead clicks "Approve" on the PR in GitHub.
+# This sets "Status: approved" in the spec files they own (see "approvers" in .ai-sdlc.json)
+# and commits it, so nobody edits the line by hand.
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  approve:
+    if: github.event.review.state == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWER: ${{ github.event.review.user.login }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr diff "$PR" --name-only -R "$GITHUB_REPOSITORY" > /tmp/changed.txt
+          python3 plugins/ai-sdlc/scripts/approve_specs.py --reviewer "$REVIEWER" --changed-file /tmp/changed.txt
+          if ! git diff --quiet; then
+            git config user.name "ai-sdlc approvals"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -am "Specs approved by @$REVIEWER (PR review)"
+            git push
+          fi

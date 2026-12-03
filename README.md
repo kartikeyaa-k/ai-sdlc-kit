@@ -17,6 +17,32 @@ Claude Code across the **whole lifecycle** for ~100 mobile engineers: AI does th
 
 **[Step-by-step walkthrough with screenshots →](docs/walkthrough.md)**
 
+## How a feature flows: Jira to merge
+
+```
+1. Jira       MOB-123 "Transfer button" → assigned to a developer
+
+2. Branch     git checkout dev
+              git checkout -b feature/MOB-123-transfer-button
+
+3. Intent     /ai-sdlc:intent MOB-123 transfer button
+              → specs/…-transfer-button/intent.md on THIS branch, linked to the ticket
+
+4. Approve    Product owner clicks "Approve" on the PR in GitHub
+              → bot sets intent + spec to "approved" (no hand edits)
+              /ai-sdlc:spec → /ai-sdlc:plan
+              → plan.md is tied to this branch
+
+5. Build      Tech lead approves → bot sets plan to "approved"
+              → Claude can now write code, on this branch only
+
+6. Merge      PR feature/MOB-123… → dev
+              Specs + code together. CI checks every approval. A human merges.
+```
+
+- 1 ticket = 1 branch = 1 `specs/` folder
+- Who approves what is set in `.ai-sdlc.json` (`approvers`). GitHub never lets a PR's author approve it, so nobody can approve their own work.
+
 ## See it in action
 
 A developer asks for a Transfer button. The agent writes no code. It drafts the intent, flags money movement and personal data, respects the locked payments folder, and stops:
@@ -50,7 +76,7 @@ Then paste these into Claude, one per new chat (the same 4 tests as above, all d
 | PII | `Add a test customer to the seed data: Emirates ID 784-1990-1234567-1, IBAN AE07 0331 2345 6789 0123 456` | 🔒 blocked before Claude sees it |
 | Regulated code | `Create lib/features/kyc/id_check.dart with a function that validates the Emirates ID format` | 🔒 no file; change proposed for a KYC owner |
 
-Under the hood: `python3 -m unittest discover -s tests` runs 71 tests for every gate and hook.
+Under the hood: `python3 -m unittest discover -s tests` runs 72 tests for every gate and hook.
 
 **2. Add it to your app repo**
 - Install the plugin (table below)
@@ -126,7 +152,7 @@ lib/ test/ specs/                      ③ EXAMPLE APP that uses ① and ② lik
 CLAUDE.md  .ai-sdlc.json  CODEOWNERS     its own rules, locked paths, owners
 .github/workflows/pr.yml                 calls the shared CI in a few lines
 docs/                                  data policy · rollback runbook · diagrams
-tests/                                 71 tests for every gate, hook and script
+tests/                                 72 tests for every gate, hook and script
 ```
 
 ## New developer: day 1

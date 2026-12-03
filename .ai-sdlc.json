@@ -17,5 +17,16 @@
     "sk-ant-api03-FAKEkeyForTestingOnly1234567890abcd",
     "784-1990-1234567-1",
     "AE07 0331 2345 6789 0123 456"
-  ]
+  ],
+  "approvers": {
+    "intent": [
+      "kartikeyaa-k"
+    ],
+    "spec": [
+      "kartikeyaa-k"
+    ],
+    "plan": [
+      "kartikeyaa-k"
+    ]
+  }
 }

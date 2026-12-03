@@ -89,3 +89,14 @@ class RepoConfigTest(unittest.TestCase):
             event["tool_input"]["file_path"] = f"{t}/lib/features/payments/x.dart"  # default replaced by repo list
             p = subprocess.run([sys.executable, str(HOOK)], input=json.dumps(event), capture_output=True, text=True)
             self.assertEqual(p.returncode, 0)
+
+
+class ApproveSpecsTest(unittest.TestCase):
+    def test_roles(self):
+        from approve_specs import files_to_approve, approve_text
+        changed = ["specs/s/intent.md", "specs/s/spec.md", "specs/s/plan.md", "lib/a.dart"]
+        appr = {"intent": ["po"], "spec": ["po"], "plan": ["lead"]}
+        self.assertEqual(files_to_approve("po", changed, appr), ["specs/s/intent.md", "specs/s/spec.md"])
+        self.assertEqual(files_to_approve("lead", changed, appr), ["specs/s/plan.md"])
+        self.assertEqual(files_to_approve("dev", changed, appr), [])
+        self.assertIn("Status: approved", approve_text("# Plan\nStatus: draft\nBranch: x\n"))
