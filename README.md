@@ -25,6 +25,8 @@ A developer asks for a Transfer button. The agent writes no code. It drafts the 
 
 <img src="docs/screens/agent-stops-for-product-owner.png" alt="The agent drafts the intent and stops for the product owner" width="520">
 
+![The agent proposes. A leader approves.](docs/approval.svg)
+
 ## What it delivers
 
 ![Six outcomes for an AI-driven SDLC](docs/six-outcomes.svg)

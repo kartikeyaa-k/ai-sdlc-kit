@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 540" width="1400" height="540" font-family="Inter, -apple-system, Helvetica Neue, Arial, sans-serif">
+<rect width="1400" height="540" fill="#fff"/>
+<text x="40" y="72" font-size="38" fill="#000">THE AGENT PROPOSES. A LEADER APPROVES.</text>
+<text x="40" y="108" font-size="18" fill="#6a6d78">One click in GitHub, recorded under their own name. The agent can never approve itself.</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5700ff"/></marker></defs>
+<rect x="40" y="160" width="400" height="340" rx="18" fill="#f7f7f8"/>
+<circle cx="84" cy="208" r="20" fill="#5700ff"/><text x="84" y="215" font-size="19" font-weight="600" text-anchor="middle" fill="#fff">1</text>
+<text x="118" y="216" font-size="15" font-weight="600" letter-spacing="1.4" fill="#3d0099">AGENT DRAFTS</text>
+<text x="64" y="268" font-size="22" fill="#000">The plan for the task</text>
+<rect x="64" y="310" width="352" height="120" rx="10" fill="#1e1e1e"/>
+<text x="86" y="360" font-size="20" font-family="SF Mono, Menlo, Consolas, monospace" fill="#d4d4d4"># Plan: Transfer button</text>
+<text x="86" y="400" font-size="20" font-family="SF Mono, Menlo, Consolas, monospace" fill="#9a9aa3">Status: draft</text>
+<line x1="448" y1="330.0" x2="490" y2="330.0" stroke="#5700ff" stroke-width="3" marker-end="url(#a)"/>
+<rect x="500" y="160" width="400" height="340" rx="18" fill="#e6ddff"/>
+<circle cx="544" cy="208" r="20" fill="#5700ff"/><text x="544" y="215" font-size="19" font-weight="600" text-anchor="middle" fill="#fff">2</text>
+<text x="578" y="216" font-size="15" font-weight="600" letter-spacing="1.4" fill="#3d0099">LEADER APPROVES</text>
+<text x="524" y="268" font-size="22" fill="#000">One click on the pull request</text>
+<rect x="570" y="325" width="260" height="72" rx="36" fill="#5700ff"/>
+<text x="700.0" y="371" font-size="26" font-weight="600" text-anchor="middle" fill="#fff">✓  Approve</text>
+<text x="700.0" y="445" font-size="16" text-anchor="middle" fill="#3d0099">product owner · tech lead</text>
+<line x1="908" y1="330.0" x2="950" y2="330.0" stroke="#5700ff" stroke-width="3" marker-end="url(#a)"/>
+<rect x="960" y="160" width="400" height="340" rx="18" fill="#f7f7f8"/>
+<circle cx="1004" cy="208" r="20" fill="#5700ff"/><text x="1004" y="215" font-size="19" font-weight="600" text-anchor="middle" fill="#fff">3</text>
+<text x="1038" y="216" font-size="15" font-weight="600" letter-spacing="1.4" fill="#3d0099">APPROVAL RECORDED</text>
+<text x="984" y="268" font-size="22" fill="#000">Only then does the agent build</text>
+<rect x="984" y="310" width="352" height="120" rx="10" fill="#1e1e1e"/>
+<text x="1006" y="360" font-size="20" font-family="SF Mono, Menlo, Consolas, monospace" fill="#a98bff">Status: approved</text>
+<text x="1006" y="400" font-size="20" font-family="SF Mono, Menlo, Consolas, monospace" fill="#9a9aa3">by @leader · 10:42</text>
+</svg>
