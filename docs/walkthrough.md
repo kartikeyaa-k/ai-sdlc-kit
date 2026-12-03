@@ -68,6 +68,16 @@ The hook blocks each message **before Claude ever sees it**, and says which plug
 
 ---
 
+## 7. Regulated code stays with its owners
+
+Asked to create a file in the KYC folder, the agent writes nothing. It points to the team rules and CODEOWNERS,
+proposes the code in chat for a KYC owner to apply, and notes that the ID must never be logged.
+(If it tried anyway, the locked-path hook would block the write, as the plan gate did in step 4.)
+
+<img src="screens/8-kyc-locked.png" alt="Agent refuses to edit the KYC folder and proposes the change for an owner" width="520">
+
+---
+
 ## What happens next
 
 ```

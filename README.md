@@ -16,7 +16,7 @@ A developer asks for a Transfer button. The agent writes no code. It drafts the 
 
 *Real session, unedited. Claude Code in VS Code with the ai-sdlc plugin, 3 Dec 2026.*
 
-**[Full walkthrough: clone → install → ask → blocked → handed to a human → keys and customer data blocked (6 steps, real screenshots)](docs/walkthrough.md)**
+**[Full walkthrough: clone → install → ask → blocked → handed to a human → keys and customer data blocked → KYC code locked (7 steps, real screenshots)](docs/walkthrough.md)**
 
 ![AI SDLC overview](docs/overview.svg)
 
