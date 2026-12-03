@@ -17,32 +17,6 @@ Claude Code across the **whole lifecycle** for ~100 mobile engineers: AI does th
 
 **[Step-by-step walkthrough with screenshots →](docs/walkthrough.md)**
 
-## How a feature flows: Jira to merge
-
-```
-1. Jira       MOB-123 "Transfer button" → assigned to a developer
-
-2. Branch     git checkout dev
-              git checkout -b feature/MOB-123-transfer-button
-
-3. Intent     /ai-sdlc:intent MOB-123 transfer button
-              → specs/…-transfer-button/intent.md on THIS branch, linked to the ticket
-
-4. Approve    Product owner clicks "Approve" on the PR in GitHub
-              → bot sets intent + spec to "approved" (no hand edits)
-              /ai-sdlc:spec → /ai-sdlc:plan
-              → plan.md is tied to this branch
-
-5. Build      Tech lead approves → bot sets plan to "approved"
-              → Claude can now write code, on this branch only
-
-6. Merge      PR feature/MOB-123… → dev
-              Specs + code together. CI checks every approval. A human merges.
-```
-
-- 1 ticket = 1 branch = 1 `specs/` folder
-- Who approves what is set in `.ai-sdlc.json` (`approvers`). GitHub never lets a PR's author approve it, so nobody can approve their own work.
-
 ## See it in action
 
 A developer asks for a Transfer button. The agent writes no code. It drafts the intent, flags money movement and personal data, respects the locked payments folder, and stops:
