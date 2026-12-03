@@ -18,6 +18,6 @@ cat <<'MSG'
 
 Next:
   1. Open the folder in VS Code → Claude Code panel → sign in with the company account
-  2. Accept "trust this project's hooks" the first time
-  3. git checkout -b feature/<name>  →  ask Claude for the change  →  /intent → /spec → /plan
+  2. Trust the folder, then /plugin → Install ai-sdlc (once)
+  3. git checkout -b feature/<name>  →  ask Claude for the change  →  /ai-sdlc:intent → /ai-sdlc:spec → /ai-sdlc:plan
 MSG

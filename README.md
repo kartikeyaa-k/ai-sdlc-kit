@@ -16,6 +16,16 @@ A working setup for a mobile team of ~100 Flutter developers using Claude Code a
 
 **The idea.** Agents do the work at every stage. Humans set intent and own each gate. Every stage leaves a file in git, so the trail is complete.
 
+## Built on proven ideas
+
+| Source | Idea | In this kit |
+|---|---|---|
+| [AWS AI-Driven Development Lifecycle](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/) | Start from intent; AI plans and builds, humans decide | `/ai-sdlc:intent` → human approval at each stage |
+| [GitHub Spec Kit](https://github.github.com/spec-kit/) | Spec-driven development: define what to build before building it | spec → plan before any code |
+| [Anthropic: Claude Code best practices](https://code.claude.com/docs/en/best-practices) | Explore, plan, then code | plan gate blocks code without an approved plan |
+
+On top of these, the kit adds what a regulated bank needs: locked regulated paths, credential and customer-data blocking, risk-scored review and an AI-vs-human quality report.
+
 ## The lifecycle, stage by stage
 
 | Stage | AI does | Artifact | Control |
@@ -53,7 +63,7 @@ lib/ test/ specs/                      ③ EXAMPLE APP that uses ① and ② lik
 CLAUDE.md  .ai-sdlc.json  CODEOWNERS     its own rules, locked paths, owners
 .github/workflows/pr.yml                 calls the shared CI in a few lines
 docs/                                  data policy · rollback runbook · diagrams
-tests/                                 57 tests for every gate, hook and script
+tests/                                 63 tests for every gate, hook and script
 ```
 
 ## Install it
@@ -76,6 +86,7 @@ Change the rules once → bump the version → every repo and laptop picks it up
 3. Open in VS Code → Claude Code → sign in with the company account
    (org policy installs the ai-sdlc plugin automatically: org/managed-settings.json)
 4. Trust the folder once → CLAUDE.md + the plugin's skills and hooks are active
+   (without org settings: /plugin → Install ai-sdlc, once)
 ```
 
 Nothing to configure by hand: the plugin is versioned centrally, so one release updates every laptop.
@@ -98,7 +109,7 @@ human approves     → merge (ruleset blocks it otherwise)
 git clone https://github.com/kartikeyaa-k/ai-sdlc-kit && cd ai-sdlc-kit
 ./scripts/setup.sh
 git checkout -b feature/try
-claude            # trust the folder → the ai-sdlc plugin loads from this repo
+claude            # trust the folder → /plugin → Install ai-sdlc (first time only)
 ```
 
 **Test 1: no plan, no code**
@@ -124,7 +135,7 @@ Claude:  🔒 Blocked: 'lib/features/kyc/id_check.dart' is protected
 
 **Under the hood**
 ```bash
-python3 -m unittest discover -s tests -v          # 57 tests: every gate, hook and script
+python3 -m unittest discover -s tests -v          # 63 tests: every gate, hook and script
 printf '12\t3\tlib/features/payments/transfer.dart\n' | python3 plugins/ai-sdlc/scripts/risk_score.py   # risk: high
 ```
 
@@ -134,6 +145,7 @@ printf '12\t3\tlib/features/payments/transfer.dart\n' | python3 plugins/ai-sdlc/
 |---|---|
 | Developer pastes a key or customer data (Emirates ID, IBAN, card) into Claude | `UserPromptSubmit` hook blocks and erases the message |
 | Agent writes a key or customer data into code or a command | `PreToolUse` hook blocks the edit / command |
+| Agent tries to change gated or locked files from the shell (`sed -i`, `cat >`, a Python one-off) | the same gates check Bash commands too |
 | Key staged for commit | `.githooks/pre-commit` blocks the commit |
 | Key reaches a PR | `secrets` CI job fails the PR; turn on GitHub push protection as well |
 

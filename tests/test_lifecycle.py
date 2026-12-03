@@ -135,3 +135,50 @@ class PlanGateTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BashWriteGateTest(unittest.TestCase):
+    """The agent must not get around the gates by writing files from Bash."""
+
+    def setUp(self):
+        self.t = PlanGateTest("test_escape_hatch")
+        self.t.setUp()
+        self.repo = self.t.repo
+
+    def tearDown(self):
+        self.t.tearDown()
+
+    def bash(self, hook, command):
+        event = {"cwd": str(self.repo), "tool_name": "Bash", "tool_input": {"command": command}}
+        env = dict(os.environ)
+        env.pop("SDLC_PLAN_GATE", None)
+        return subprocess.run([sys.executable, str(hook)], input=json.dumps(event),
+                              capture_output=True, text=True, env=env).returncode
+
+    def test_python_heredoc_write_to_lib_blocked(self):
+        cmd = ("python3 - <<'EOF'\np='lib/features/home/presentation/home_page.dart'\n"
+               "s=open(p).read()\nopen(p,'w').write(s+'x')\nEOF")
+        self.assertEqual(self.bash(PLAN_GATE, cmd), 2)
+
+    def test_redirect_sed_cp_into_lib_blocked(self):
+        for cmd in ("cat > lib/a.dart <<EOF\nx\nEOF", "echo x >> ./lib/a.dart",
+                    "sed -i '' 's/a/b/' lib/a.dart", "cp /tmp/x.dart lib/a.dart",
+                    f"echo x > {self.repo}/lib/a.dart"):
+            self.assertEqual(self.bash(PLAN_GATE, cmd), 2, cmd)
+
+    def test_reading_lib_allowed(self):
+        for cmd in ("cat lib/main.dart", "flutter analyze 2>&1", "grep -rn Transfer lib/ > /dev/null",
+                    "find lib -name '*.dart'", "dart format --output=none lib"):
+            self.assertEqual(self.bash(PLAN_GATE, cmd), 0, cmd)
+
+    def test_writes_outside_lib_allowed(self):
+        self.assertEqual(self.bash(PLAN_GATE, "echo x > test/a_test.dart"), 0)
+
+    def test_approved_plan_allows_bash_write(self):
+        write_spec(self.repo, "s", branch="feature/x")
+        self.assertEqual(self.bash(PLAN_GATE, "echo x > lib/a.dart"), 0)
+
+    def test_protected_path_blocked_from_bash(self):
+        protect = ROOT / "plugins" / "ai-sdlc" / "hooks" / "protect_paths.py"
+        self.assertEqual(self.bash(protect, "sed -i '' 's/1/2/' lib/features/kyc/id_check.dart"), 2)
+        self.assertEqual(self.bash(protect, "cat lib/features/kyc/id_check.dart"), 0)
